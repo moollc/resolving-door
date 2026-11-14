@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resolving Door</title>
+  <meta name="description" content="Skills and guarded scripts that let an AI coding agent work in DaVinci Resolve Studio without breaking the editor's project. macOS only for now.">
+  <style>
+    :root {
+      --bg: #0c0c10;
+      --surface: #14141a;
+      --surface-2: #1c1c24;
+      --border: #3a3d48;
+      --text: #ffffff;
+      --body: #f0f1f4;
+      --accent: #b83218;
+      --accent-hover: #a02d16;
+      --radius: 12px;
+      --max: 1080px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--body);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+    a { color: #ffffff; text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: #ffd4c8; }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 12, 16, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+    }
+    .brand:hover { color: var(--text); text-decoration: none; }
+    .brand img { width: 32px; height: 32px; border-radius: 6px; }
+    nav.links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+    }
+    nav.links a { color: var(--body); text-decoration: none; }
+    nav.links a:hover { color: var(--text); text-decoration: underline; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.75rem;
+      margin: 0.35rem;
+      background: var(--accent);
+      color: #ffffff !important;
+      font-weight: 650;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      border: none;
+      text-decoration: none !important;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .moo-home {
+      color: var(--text);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      text-decoration: none;
+      padding: 0.6rem 1rem;
+    }
+    .moo-home:hover { color: var(--text); opacity: 0.75; text-decoration: none; }
+    .moo-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .dl-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .dl-buttons .btn { margin: 0; }
+    .btn-platform { gap: 0.55rem; }
+    .plat-icon { flex: 0 0 auto; }
+    .btn-disabled {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #b9bcc6 !important;
+      cursor: not-allowed;
+    }
+    .dl-label {
+      font-size: 0.9rem;
+      font-weight: 550;
+      margin: 0;
+      padding: 0 0.15rem;
+      line-height: 1.3;
+      align-self: end;
+      color: var(--body);
+    }
+    .dl-file { margin: 0.5rem 0 0; font-size: 0.95rem; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text) !important;
+    }
+    section { padding: 3.5rem 1.25rem; }
+    section:nth-child(even) { background: var(--surface); }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem; font-weight: 700; color: var(--text); }
+    h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); margin: 0 0 1.25rem; font-weight: 650; color: var(--text); }
+    h3 { font-size: 1.05rem; margin: 0 0 0.65rem; font-weight: 600; color: var(--text); }
+    p { margin: 0 0 1rem; }
+    .hero { padding-top: 2.5rem; padding-bottom: 3rem; }
+    .hero-panel {
+      padding-inline: 0.625rem;
+    }
+    @media (min-width: 768px) {
+      .hero-panel { padding-inline: 1.25rem; }
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .hero-top img {
+      width: 96px;
+      height: 96px;
+      border-radius: 18px;
+      flex: 0 0 auto;
+    }
+    .hero-top h1 {
+      flex: 1;
+      margin: 0;
+      min-width: 0;
+    }
+    .hero-body {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    @media (min-width: 521px) {
+      .hero-body {
+        padding-left: calc(96px + 1.25rem);
+      }
+    }
+    .hero-lead { font-size: 1.15rem; margin: 0 0 0.75rem; max-width: none; }
+    .hero-meta { font-size: 0.95rem; margin: 0; color: var(--body); opacity: 0.92; }
+    .hero-actions {
+      --hero-cta-height: 3.125rem;
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: 1rem;
+      row-gap: 0.4rem;
+      margin-top: 1.5rem;
+      align-items: stretch;
+    }
+    .hero-actions > .dl-label { grid-column: 1; grid-row: 1; }
+    .hero-actions > .dl-buttons {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: stretch;
+      flex-wrap: nowrap;
+    }
+    .hero-actions .dl-buttons .btn {
+      box-sizing: border-box;
+      min-height: var(--hero-cta-height);
+      padding: 0.75rem 1.2rem;
+      font-size: 0.9rem;
+    }
+    .hero-actions .copy-window-label {
+      grid-column: 2;
+      grid-row: 1;
+      font-size: 0.9rem;
+      font-weight: 550;
+      margin: 0;
+      padding: 0 0.15rem 0;
+      line-height: 1.3;
+      align-self: end;
+      color: var(--body);
+    }
+    .hero-actions .copy-window {
+      grid-column: 2;
+      grid-row: 2;
+      display: flex;
+      align-items: center;
+      background: #09090c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      min-width: 0;
+      min-height: var(--hero-cta-height);
+      box-sizing: border-box;
+    }
+    @media (max-width: 1100px) {
+      .hero-actions {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+        row-gap: 0.65rem;
+      }
+      .hero-actions > .dl-label { grid-column: 1; grid-row: 1; }
+      .hero-actions > .dl-buttons {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: stretch;
+      }
+      .hero-actions .copy-window-label {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: 0.5rem;
+      }
+      .hero-actions .copy-window {
+        grid-column: 1;
+        grid-row: 4;
+      }
+    }
+    .copy-window {
+      display: flex;
+      align-items: center;
+      background: #09090c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 100%;
+    }
+    .copy-window pre.code {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: 0.75rem 1rem;
+      font-size: clamp(0.72rem, 2.2vw, 0.86rem);
+      line-height: 1.35;
+    }
+    .btn-copy {
+      flex: 0 0 auto;
+      align-self: stretch;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.75rem 1.15rem;
+      margin: 0;
+      border: none;
+      border-left: 1px solid var(--border);
+      border-radius: 0;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-copy:hover { background: var(--border); }
+    .btn-copy:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .hero-shot { margin: 2rem 0 0; padding: 0; }
+    .hero-shot img { display: block; width: 100%; height: auto; border-radius: 6px; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+    }
+    .card p { margin: 0; font-size: 0.98rem; }
+    .screen-pair { display: grid; gap: 2rem; }
+    @media (min-width: 768px) {
+      .screen-pair { grid-template-columns: 1fr 1fr; }
+    }
+    figure {
+      margin: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      padding: 1.5rem;
+    }
+    figure img { width: 100%; border-radius: 8px; }
+    .screen-pair figure img { aspect-ratio: 3 / 2; object-fit: cover; }
+    figcaption { padding: 1.25rem 0.75rem 0.75rem; font-size: 0.95rem; }
+    ul.req-list, ol.req-list { margin: 0; padding-left: 1.5rem; padding-right: 0.75rem; }
+    ul.req-list li, ol.req-list li { margin-bottom: 0.85rem; }
+    code {
+      color: #ffffff;
+      background: #2d2d38;
+      padding: 0.45em 0.75em;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+    .code-block {
+      background: #09090c;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin: 0 0 1.25rem;
+    }
+    pre.code {
+      margin: 0;
+      padding: 0.75rem 1rem;
+      overflow-x: auto;
+      font-size: clamp(0.78rem, 3.5vw, 0.9rem);
+      line-height: 1.45;
+      color: #ffffff;
+      background: transparent;
+      border: none;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+    .limits-list { padding-left: 1.5rem; padding-right: 0.75rem; }
+    .limits-list li { margin-bottom: 0.85rem; }
+    details {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 0.85rem;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+    }
+    details p { margin: 0; padding: 0.75rem 1rem 0.5rem; font-size: 0.98rem; }
+    footer.site-footer {
+      padding: 2.75rem 0 3.25rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    footer.site-footer p { padding: 1rem 1.5rem; margin: 0; }
+    @media (max-width: 900px) {
+      .nav-inner { justify-content: space-between; }
+      .brand { order: 1; }
+      .moo-home { order: 2; }
+      nav.links { order: 3; width: 100%; justify-content: center; padding-top: 0; }
+    }
+    @media (max-width: 520px) {
+      .btn { white-space: normal; }
+      .dl-buttons { flex-direction: column; }
+      .hero-actions .dl-buttons .btn, #download .dl-buttons .btn { width: 100%; }
+    }
+  
+    .lead-warn { border: 1px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.25rem 0 0; font-size: 0.98rem; }
+    .moo-home { color: var(--text); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.05em; line-height: 1; text-decoration: none; padding: 0.6rem 1rem; }
+    .moo-home:hover { color: var(--text); opacity: 0.75; text-decoration: none; }
+    .dl-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .dl-buttons .btn { margin: 0; }
+    .btn-platform { gap: 0.55rem; }
+    .btn-disabled { background: var(--surface-2); border: 1px solid var(--border); color: #b9bcc6 !important; cursor: not-allowed; }
+    .dl-label { font-size: 0.9rem; font-weight: 550; margin: 1.5rem 0 0.4rem; padding: 0 0.15rem; }
+    .dl-file { margin: 0.5rem 0 0; font-size: 0.95rem; }
+    .brand-text { font-size: 1.1rem; }
+    @media (max-width: 900px) { .nav-inner { justify-content: space-between; } .brand { order: 1; } .moo-home { order: 2; } nav.links { order: 3; width: 100%; justify-content: center; padding-top: 0; } }
+    @media (max-width: 520px) { .dl-buttons { flex-direction: column; } #top .dl-buttons .btn, #download .dl-buttons .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><span class="brand-text">Resolving Door</span></a>
+      <nav class="links" aria-label="Sections">
+        <a href="#inside">What is inside</a>
+        <a href="#safe">Safety</a>
+        <a href="#install">Install</a>
+        <a href="#limits">Limits</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://proxymity.moo.llc">Proxymity</a>
+      </nav>
+      <a class="moo-home" href="https://moo.llc" aria-label="moo.llc home">moo</a>
+    </div>
+  </header>
+  <main>
+    <section id="top" class="hero">
+      <div class="wrap">
+        <h1>Skills and guarded scripts for DaVinci Resolve.</h1>
+        <p class="hero-lead">Lets an AI coding agent (Claude Code, Codex and similar) work in DaVinci Resolve Studio 21 or higher without breaking the editor's project. No window of its own: the agent reads the skill, runs the script, and reports what it checked.</p>
+        <p class="hero-meta">Version 0.1.0 · macOS · Apache License 2.0</p>
+        <p class="dl-label">Download</p>
+        <div class="dl-buttons" role="group" aria-label="Download Resolving Door"><a class="btn btn-platform" href="download/ResolvingDoor-0.1.0-macOS.zip" aria-label="Download Resolving Door 0.1.0 for macOS"><svg class="plat-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>macOS</span></a><span class="btn btn-platform btn-disabled" role="link" aria-disabled="true" aria-label="Windows is not supported yet"><svg class="plat-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 3.45 9.75 2.1v9.45H0zM10.95 1.93 24 0v11.4H10.95zM0 12.6h9.75v9.45L0 20.7zM10.95 12.6H24V24l-13.05-1.83z"/></svg><span>Windows: not yet</span></span></div>
+        <p class="lead-warn"><strong>These scripts edit live Resolve projects.</strong> Save and duplicate your project before running anything that writes. The guard scripts snapshot before and diff after every write so you can see what changed, but nothing here is guaranteed. It is offered as is, without warranty.</p>
+      </div>
+    </section>
+    <section id="inside">
+      <div class="wrap">
+        <h2>What is inside</h2>
+        <h3>Six skills (plain Markdown the agent reads)</h3>
+        <div class="card-grid">
+<article class="card"><h3><code>resolve-core</code></h3><p>Rules, guard scripts and API facts. The first skill an agent reads.</p></article>
+<article class="card"><h3><code>resolve-editing</code></h3><p>Cutting, selects, producer notes, titles, music and beat markers, resolve-tool.</p></article>
+<article class="card"><h3><code>resolve-color</code></h3><p>Grade matching and conform.</p></article>
+<article class="card"><h3><code>resolve-fairlight</code></h3><p>Music beds, levels and dialogue lanes.</p></article>
+<article class="card"><h3><code>resolve-finishing</code></h3><p>The delivery pass.</p></article>
+<article class="card"><h3><code>resolve-media-management</code></h3><p>Bins, imports, metadata and proxies.</p></article>
+        </div>
+        <h3 style="margin-top:2rem">Guarded scripts (Python)</h3>
+        <p>Snapshot and diff around every write, flat clip gain, titles, stills, beat markers, "original where it exists, proxy only where it does not", transcript search, selects timelines, loudness and Audio QC.</p>
+        <h3>One menu entry</h3>
+        <p>Workspace &gt; Scripts &gt; Audio QC in Resolve.</p>
+      </div>
+    </section>
+    <section id="safe">
+      <div class="wrap">
+        <h2>How the agent is kept safe</h2>
+        <p><code>resolve-core</code> is the first skill an agent reads. It sets the rules: never delete (disable instead), never switch the timeline or page the editor has open, duplicate before a recut, snapshot before and diff after every write, stop and ask when a script says STOP, and never say something was listened to when it was not.</p>
+        <p>When several people or agents share one project, <code>resolve-core</code> describes an <code>EDITORS.md</code> claim file and a <code>HANDOFF.md</code> log. Working alone, skip them: the guard scripts apply either way.</p>
+      </div>
+    </section>
+    <section id="install">
+      <div class="wrap">
+        <h2>Install</h2>
+        <ol class="req-list">
+          <li>Download <a href="download/ResolvingDoor-0.1.0-macOS.zip">ResolvingDoor-0.1.0-macOS.zip</a> and unzip it.</li>
+          <li>Double-click <code>Install Resolving Door.command</code> (or run <code>bash install.sh</code>). Add <code>--check</code> first to see what it would use without changing anything. The first time, right-click and choose Open, because the file is downloaded and not signed.</li>
+          <li>In Resolve: Preferences &gt; System &gt; General &gt; External scripting using: Local. Restart Resolve.</li>
+        </ol>
+        <p>The installer copies everything to <code>~/.resolving-door</code>, builds one Python environment there, links the skills into <code>~/.claude/skills</code> and <code>~/.codex/skills</code> when those folders exist, and adds the Audio QC menu script. It never deletes: anything it replaces is moved aside. Uninstall with <code>bash uninstall.sh</code>.</p>
+        <p>You need macOS, DaVinci Resolve Studio 21 or higher (external scripting is not in the free version), Python 3.11 or newer, and ffmpeg.</p>
+        <p class="dl-file">SHA-256 of the zip: <code>d0767dcbd44ce3123a047635ac1a4855c9acb354ee889a103f225b95d1737cf0</code></p>
+      </div>
+    </section>
+    <section id="limits">
+      <div class="wrap">
+        <h2>Limits</h2>
+        <ul class="limits-list">
+          <li>Tested against Resolve Studio 21.1.2.10 and 21.2.0.6 on macOS: the guard scripts, stills, beat markers, proxy unlinking, transcript tools (read-only and dry-run), loudness audit.</li>
+          <li>Not proven: that <code>ExportFrame</code> carries a grade exactly as the Color page does; real <code>stringout</code>, <code>audio --apply</code> and <code>music-cut --import-to-bin</code> runs since the last change.</li>
+          <li>Nothing in this repository has been verified by listening.</li>
+          <li>macOS only. Windows is not supported yet.</li>
+        </ul>
+      </div>
+    </section>
+    <section id="faq">
+      <div class="wrap">
+        <h2>FAQ</h2>
+        <details><summary>What does it cost?</summary><p>Free, under the Apache License 2.0. It comes without warranty.</p></details>
+        <details><summary>Can I contribute?</summary><p>Forks and pull requests are welcome. Every merge is reviewed by the maintainer, and Markdown changes to a SKILL.md get the same scrutiny as code because agents follow them. Security problems are reported privately.</p></details>
+        <details><summary>Is it related to Proxymity?</summary><p>They are separate tools by the same maker. <a href="https://proxymity.moo.llc">Proxymity</a> is a proxy builder with a window; Resolving Door is for agents and has none.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Apache License 2.0. Jayson Moo-Young · <a href="https://moo.llc">https://moo.llc</a></p>
+      <p>DaVinci Resolve is a registered trademark of Blackmagic Design Pty. Ltd. Resolving Door is an independent community project and is not affiliated with or endorsed by Blackmagic Design.</p>
+    </div>
+  </footer>
+</body>
+</html>
