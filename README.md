@@ -7,6 +7,7 @@ Skills and guarded scripts that let an AI coding agent (Claude Code, Codex and s
 - **Skills** (plain Markdown the agent reads): editing, colour, Fairlight audio, finishing and media management.
 - **Guarded scripts** (Python): snapshot and diff around every write, flat clip gain, titles, stills, beat markers, "original where it exists, proxy only where it does not", transcript search, selects timelines, loudness and Audio QC.
 - **One menu entry**: Workspace > Scripts > Audio QC in Resolve.
+- **Edit Generator template (Resolve 18 to 21+)**: `Film Crop Bars` (`templates/Edit/Generators/Film Crop Bars.setting`), providing 14 film/social aspect ratio presets (`2.39:1` through `9:16`) plus `Custom Ratio`, `Frame Offset`, `Corner Radius`, `Edge Softness`, `Bar Opacity` and `Bar Color`. Standalone cross-platform installers (`templates/install-film-crop-bars.sh` for macOS/Linux, `templates/install-film-crop-bars.ps1` for Windows) are included.
 
 **Warning: these scripts edit live Resolve projects.** Save and duplicate your project before running anything that writes. The guard scripts snapshot before and diff after every write so you can see what changed, but nothing here is guaranteed. It is offered as is, without warranty (see `LICENSE`).
 

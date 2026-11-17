@@ -18,7 +18,7 @@ T=$(mktemp -d "${TMPDIR:-/tmp}/rs-checks.XXXXXX")
 python3 installer/build_release.py --out "$T/dist" >/dev/null || { bad "build_release.py failed"; exit 1; }
 ZIP="$T/dist/ResolvingDoor-$V-macOS.zip"
 list=$(unzip -Z1 "$ZIP" 2>/dev/null) || { bad "zip cannot be read"; exit 1; }
-for f in install.sh uninstall.sh "Install Resolving Door.command" requirements.txt README.txt LICENSE NOTICE CREDITS.md "menu/Audio QC.py" skills/resolve-core/SKILL.md; do
+for f in install.sh uninstall.sh "Install Resolving Door.command" requirements.txt README.txt LICENSE NOTICE CREDITS.md "menu/Audio QC.py" "templates/Edit/Generators/Film Crop Bars.setting" skills/resolve-core/SKILL.md; do
   echo "$list" | grep -qxF "ResolvingDoor-$V/$f" || bad "zip is missing $f"
 done
 for d in resolve-core resolve-editing resolve-color resolve-fairlight resolve-finishing resolve-media-management; do
@@ -38,7 +38,7 @@ for f in $(find "$P/skills" -name '*.py' | sort); do
 done
 PYTHONDONTWRITEBYTECODE=1 python3 -c 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read())' "$P/menu/Audio QC.py" || bad "menu script does not parse"
 grep -q "@PYTHON@" "$P/menu/Audio QC.py" && grep -q "@SKILLS@" "$P/menu/Audio QC.py" || bad "menu script has lost its placeholders"
-RESOLVING_DOOR_PREFIX="$T/prefix" RESOLVING_DOOR_SCRIPTS_DIR="$T/menu" RESOLVING_DOOR_AGENT_DIRS="$T/agents" bash "$P/install.sh" --check >/dev/null 2>&1
+RESOLVING_DOOR_PREFIX="$T/prefix" RESOLVING_DOOR_SCRIPTS_DIR="$T/menu" RESOLVING_DOOR_TEMPLATES_DIR="$T/templates" RESOLVING_DOOR_AGENT_DIRS="$T/agents" bash "$P/install.sh" --check >/dev/null 2>&1
 rc=$?
 case $rc in
   0) ;;

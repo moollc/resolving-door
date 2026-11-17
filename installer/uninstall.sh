@@ -7,6 +7,7 @@ say() { printf 'Resolving Door: %s\n' "$*"; }
 
 PREFIX="${RESOLVING_DOOR_PREFIX:-$HOME/.resolving-door}"
 SCRIPTS_DIR="${RESOLVING_DOOR_SCRIPTS_DIR:-$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility}"
+TEMPLATES_DIR="${RESOLVING_DOOR_TEMPLATES_DIR:-$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Templates/Edit/Generators}"
 while [[ "$PREFIX" != "/" && "$PREFIX" == */ ]]; do PREFIX="${PREFIX%/}"; done
 while [[ "$SCRIPTS_DIR" != "/" && "$SCRIPTS_DIR" == */ ]]; do SCRIPTS_DIR="${SCRIPTS_DIR%/}"; done
 TRASH="${RESOLVING_DOOR_TRASH:-$HOME/.Trash}"
@@ -54,6 +55,12 @@ done
 MENU="${SCRIPTS_DIR}/Audio QC.py"
 if [[ -f "$MENU" ]] && grep -q "$PREFIX/" "$MENU" 2>/dev/null; then
   move_to_trash "$MENU"; st=$?
+  [[ $st -eq 0 ]] && moved=1; [[ $st -eq 2 ]] && failed=1
+fi
+
+GEN_TMPL="${TEMPLATES_DIR}/Film Crop Bars.setting"
+if [[ -f "$GEN_TMPL" ]]; then
+  move_to_trash "$GEN_TMPL"; st=$?
   [[ $st -eq 0 ]] && moved=1; [[ $st -eq 2 ]] && failed=1
 fi
 

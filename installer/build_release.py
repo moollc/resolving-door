@@ -27,7 +27,7 @@ def main(argv):
         shutil.copy2(ROOT / 'installer' / f, pkg / f)
     for f in ('LICENSE', 'NOTICE', 'CREDITS.md'):
         shutil.copy2(ROOT / f, pkg / f)
-    for d in ('skills', 'menu', 'THIRD_PARTY'):
+    for d in ('skills', 'menu', 'templates', 'THIRD_PARTY'):
         for src in sorted((ROOT / d).rglob('*')):
             rel = src.relative_to(ROOT)
             if not keep(rel):

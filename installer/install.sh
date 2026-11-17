@@ -199,6 +199,7 @@ done
 SOURCE=$(cd "$(dirname "$0")" && pwd)
 PREFIX="${RESOLVING_DOOR_PREFIX:-$HOME/.resolving-door}"
 SCRIPTS_DIR="${RESOLVING_DOOR_SCRIPTS_DIR:-$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility}"
+TEMPLATES_DIR="${RESOLVING_DOOR_TEMPLATES_DIR:-$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Templates/Edit/Generators}"
 RESOLVE_APP="${RESOLVING_DOOR_RESOLVE_APP:-/Applications/DaVinci Resolve/DaVinci Resolve.app}"
 RESOLVE_MODULES="/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules"
 if [[ -z "${RESOLVING_DOOR_SEARCH_DIRS+x}" ]]; then SEARCH_DIRS="/opt/homebrew/bin:/usr/local/bin"; else SEARCH_DIRS="$RESOLVING_DOOR_SEARCH_DIRS"; fi
@@ -279,6 +280,17 @@ move_aside "$MENU_SCRIPT" "Audio QC script" || exit 1
 cp -- "$SOURCE/menu/Audio QC.py" "$MENU_SCRIPT" && substitute "$MENU_SCRIPT" >>"$INSTALL_LOG" 2>&1
 chmod +x "$MENU_SCRIPT" 2>/dev/null || true
 say "Installed the Resolve menu entry: Workspace > Scripts > Audio QC"
+
+if [[ -d "$SOURCE/templates/Edit/Generators" ]]; then
+  mkdir -p -- "$TEMPLATES_DIR" || { say "Could not create the Resolve generators folder: ${TEMPLATES_DIR}"; exit 1; }
+  for tmpl in "$SOURCE/templates/Edit/Generators"/*.setting; do
+    [[ -f "$tmpl" ]] || continue
+    tname=$(basename -- "$tmpl")
+    move_aside "$TEMPLATES_DIR/$tname" "generator template ${tname}" || exit 1
+    cp -- "$tmpl" "$TEMPLATES_DIR/$tname" || { say "Could not copy ${tname} into: ${TEMPLATES_DIR}"; exit 1; }
+    say "Installed the Resolve generator template: Effects > Toolbox > Generators > ${tname%.setting}"
+  done
+fi
 
 # ---------------------------------------------------------------- link into agents
 LINKED=0
