@@ -14,7 +14,7 @@ Skills and guarded scripts that let an AI coding agent (Claude Code, Codex and s
 macOS only. Needs Resolve Studio (external scripting is not in the free version), Python 3.11 or newer, and ffmpeg.
 
 ## Install
-1. Download the zip from the releases page and unzip it.
+1. Download [ResolvingDoor-0.1.0-macOS.zip](https://github.com/moollc/resolving-door/releases/latest/download/ResolvingDoor-0.1.0-macOS.zip) from the [releases page](https://github.com/moollc/resolving-door/releases) and unzip it.
 2. Double-click `Install Resolving Door.command` (or run `bash install.sh`). Add `--check` first to see what it would use without changing anything.
 3. In Resolve: Preferences > System > General > External scripting using: Local. Restart Resolve.
 
