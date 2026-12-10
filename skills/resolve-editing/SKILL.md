@@ -1,6 +1,6 @@
 ---
 name: resolve-editing
-description: Edit, recut or review a story, scene, interview, storyboard, timeline or dialogue in DaVinci Resolve. Use for cutting and recutting from a script or storyboard, applying producer notes, transcript-based selects, coverage inserts and cutaways, multi-track assembly and ripple, placing Fusion titles and music, and matching a new timeline to an existing reference timeline. Read resolve-core first. Audio detail is resolve-fairlight, grading is resolve-color, ingest and proxies are resolve-media-management.
+description: Edit, recut or review a story, scene, interview, storyboard, timeline or dialogue in DaVinci Resolve. Use for cutting and recutting from a script or storyboard, applying producer notes, transcript-based selects, coverage inserts and cutaways, multi-track assembly and ripple, placing Fusion titles and music, timing dialogue captions, and matching a new timeline to an existing reference timeline. Read resolve-core first. Audio detail is resolve-fairlight, grading is resolve-color, ingest and proxies are resolve-media-management.
 ---
 
 # Edit in DaVinci Resolve
@@ -35,6 +35,7 @@ Step-by-step recipes with the exact commands: [playbooks](references/playbooks.m
 - Coverage, storyboard scenes, motion and cuts: [picture](references/picture.md); alternate angle for a marked action: [coverage insert](references/coverage-insert.md).
 - Multi-track assembly, group moves, offsets, transitions, ripple: [timeline assembly](references/timeline-assembly.md).
 - Transcript time bases, recorder offsets, silence cuts, writing a plan: [source sync and cuts](references/source-sync-and-cuts.md) (`scripts/source_sync_map.py`, `scripts/silence_cuts.py`, `scripts/transcript_preflight.py`).
+- Dialogue subtitle timing, replacement audio, and SRT handoff: [subtitle timing](references/subtitle-timing.md).
 - Native Fusion titles (templates, inputs, the track rule): [fusion title macros](references/fusion-title-macros.md); place them with `place_title.py` in resolve-core.
 - Study a reference timeline: [reference timeline study](references/reference-timeline-study.md).
 - Search takes by line, build selects timelines, stills and loudness audit (`resolve-tool`): [selects tools](references/selects-tools.md).
