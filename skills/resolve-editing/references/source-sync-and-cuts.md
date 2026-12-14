@@ -24,6 +24,12 @@ For a camera clip with linked external audio, `MediaPoolItem.GetAudioMapping()` 
 
 Prove the map on every new pair of files with a picture check: export a frame from the proxy or the original at the computed source time and compare its timecode burn-in (or timecode overlay) with the computed camera timecode. If they agree at the first cut, the offset is right to the frame. If the camera media is offline, use the proxy (see the proxy reference in the media management skill). Correlating camera scratch audio against the recorder is a weaker check and was inconclusive on real clips, so do not rely on it alone.
 
+## Bound waveform search from a sync anchor
+
+Once one camera/recorder pair or recorder run is anchored, project the recorder start and end into the camera clock using the offset from the same event on both sources. Work backward and forward from the anchor. Keep only clips whose recorded spans overlap that window, with padding for timestamp precision and measured drift. Use a separate anchor after a clock reset or discontinuity.
+
+Run sliding waveform or envelope normalized cross-correlation (NCC) only against the overlapping range. Check the strongest match against competing peaks and confirm it at more than one position when the clip allows. Widen the window or seek a new anchor when the match is ambiguous. Avoid a shoot-wide scan when the recorder window already bounds the search.
+
 ## Appending a clip with a multi-track audio mapping
 
 `AppendToTimeline` creates one audio item per track in the clip's `track_mapping`. A camera clip mapped as eight mono tracks appends as eight audio items on A1 to A8, and the recorder channel may be only one of them. Before appending:

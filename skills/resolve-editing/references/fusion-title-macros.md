@@ -15,6 +15,12 @@ Tested 8 Nov 2026 on Resolve 21.1 (a pop title). Tags: [measured] seen on the re
 - One control driving many tools: `tool.GetInputList()` values have `SetExpression('Other.TopLeftRed')`; the editor changes one colour tool.
 - Rounded capsules: RectangleMask with CornerRadius 0.5; thickness for chunky text: Text+ `Thickness1` with `JoinStyle1` 1.
 
+## Repair a black output after importing a Fusion comp
+
+[measured] An imported comp can have the expected tools and a drawn connection but render black. After `TimelineItem.ImportFusionComp`, activate the imported comp and identify `MediaOut1` and its intended upstream image output. Reconnect the same output inside `comp.StartUndo("Reconnect output")` and `comp.EndUndo(True)`. For a tool with one image output, use `media_out.ConnectInput("Input", final_tool)`. Close the undo block on failure and stop if the connection cannot be read back.
+
+Save and inspect rendered stills during the intro, settled hold and outro. Check the composite over picture where transparency matters. A visible graph or a successful import return is not render proof.
+
 ## Make the template
 - `Tool.SaveSettings(path)` writes one tool (with its modifiers). Merge the tool blocks of all tools (skip MediaOut) into a `MacroOperator` with `InstanceInput { SourceOp, Source, Name, ControlGroup, Default, Page }` entries (give RGB inputs the same ControlGroup so they show as one colour control; name only the first), an `InstanceOutput` and a `MediaOut`.
 - Validate with `fu.LoadComp(path, True)`: it loads the file as a comp; check the tool count, the macro's `GetInputList()` and that splines and expressions are there. Close it afterwards.

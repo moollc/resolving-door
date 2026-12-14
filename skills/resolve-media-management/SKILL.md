@@ -17,6 +17,12 @@ Plan targets from actual evidence, take the writer claim, snapshot IDs, paths an
 ## Visual metadata
 Inventory and sample actual source frames at known times. Use sparse contact sheets for discovery and denser inspection for the brief or ambiguous actions; record evidence and uncertainty. A still proves an instant, not the interval. Review proposals, then a single controlled writer adds only approved tags. Preserve existing metadata and user flags; distinguish duplicate file instances. Read back every write and verify protected fields. Existing local metadata writers and project policy come first.
 
+## Dialogue screening and transcription
+
+- Screen candidate B-roll with per-channel RMS in dBFS to identify live audio, then use Silero VAD on uncertain spans and the appropriate recorder channel where available. RMS alone cannot distinguish speech from ambience. Use the floor measured from the source so quiet dialogue is not dropped. Never use Whisper as a B-roll speech detector.
+- For confirmed dialogue, prefer Resolve Studio native GPU transcription on supported builds. With the approved project active, call `clip.TranscribeAudio(True)` to request speaker detection. Serialize clip calls, save at checkpoints and inspect `GetTranscription()` for usable speech and speaker labels. Confirm the flag and results on the installed build before batching.
+- Start speaker mapping with the approved roster or brief, then confirm identity and spelling against introductions or other evidence. Treat speaker numbers as provisional until verified across clips. Reuse the shared diarization and transcript export script with its expected input schema, speaker map and time base.
+
 ## Proxies and dailies
 Read [proxy verification](references/proxies.md); to generate proxies from camera RAW (decode route, vendor decoder, speed, never interrupting the user, testing) also read [proxy generation](references/proxy-generation.md). Document what was tested, what is unverified, and shared usage and cost per local policy.
 
