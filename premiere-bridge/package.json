@@ -1,0 +1,15 @@
+{
+  "name": "premiere-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@adobe/uxp-devtools-cli": "^1.2.0",
+    "tar": "^8.2.1",
+    "ws": "^8.23.2"
+  }
+}

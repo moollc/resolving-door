@@ -1,0 +1,33 @@
+{
+  "id": "com.resolvingdoor.premierebridge",
+  "name": "Premiere Bridge",
+  "version": "1.0.0",
+  "main": "index.html",
+  "manifestVersion": 5,
+  "host": {
+    "app": "premierepro",
+    "minVersion": "25.6.0"
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "premiere-bridge",
+      "label": {
+        "default": "Premiere Bridge"
+      },
+      "minimumSize": {
+        "width": 240,
+        "height": 110
+      },
+      "preferredFloatingSize": {
+        "width": 315,
+        "height": 130
+      }
+    }
+  ],
+  "requiredPermissions": {
+    "network": {
+      "domains": "all"
+    }
+  }
+}
