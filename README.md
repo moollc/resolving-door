@@ -2,9 +2,9 @@
 
 *Skills and guarded scripts for DaVinci Resolve.* Website: [resolving-door.moo.llc](https://resolving-door.moo.llc)
 
-Skills and guarded scripts that let an AI coding agent (Claude Code, Codex and similar) work in DaVinci Resolve Studio 21 or higher without breaking the editor's project. Everything here has no window of its own: the agent reads the skill, runs the script and reports what it checked.
+Skills and guarded scripts that let a coding assistant work in DaVinci Resolve Studio 21 or higher without breaking the editor's project. Everything here has no window of its own: the assistant reads the skill, runs the script and reports what it checked.
 
-- **Skills** (plain Markdown the agent reads): assistant editing, storytelling, colour, Fairlight audio, subtitling, finishing and media management.
+- **Skills** (plain Markdown the assistant reads): assistant editing, storytelling, colour, Fairlight audio, subtitling, finishing and media management.
 - **Guarded scripts** (Python): snapshot and diff around every write, flat clip gain, titles, stills, beat markers, "original where it exists, proxy only where it does not", transcript search, selects timelines, loudness and Audio QC.
 - **One menu entry**: Workspace > Scripts > Audio QC in Resolve.
 - **Edit Generator template (Resolve 18 to 21+)**: `Film Crop Bars` (`templates/Edit/Generators/Film Crop Bars.setting`), providing 14 film/social aspect ratio presets (`2.39:1` through `9:16`) plus `Custom Ratio`, `Frame Offset`, `Corner Radius`, `Edge Softness`, `Bar Opacity` and `Bar Color`. Standalone cross-platform installers (`templates/install-film-crop-bars.sh` for macOS/Linux, `templates/install-film-crop-bars.ps1` for Windows) are included.
@@ -28,7 +28,7 @@ Ready-made downloads for this version are not posted yet. Get the files from the
 2. Double-click `Install Resolving Door.command` (or run `bash install.sh`). Add `--check` first to see what it would use without changing anything.
 3. In Resolve: Preferences > System > General > External scripting using: Local. Restart Resolve.
 
-The installer copies everything to `~/.resolving-door`, builds one Python environment there, links the skills into `~/.claude/skills` and `~/.codex/skills` when those folders exist (`--agents claude,codex|none` to choose) and adds the Audio QC menu script. For another agent, set `RESOLVING_DOOR_AGENT_DIRS` to its skills folder. It never deletes: files it replaces are renamed `*.old-<time>` and kept in `~/.resolving-door`, or in `~/.resolving-door-replaced` if they came from Resolve's or an agent's own folders.
+The installer copies everything to `~/.resolving-door`, builds one Python environment there, links the skills into the coding assistant folders it finds (`--agents` chooses which, or `none`) and adds the Audio QC menu script. For another assistant, set `RESOLVING_DOOR_AGENT_DIRS` to its skills folder. It never deletes: files it replaces are renamed `*.old-<time>` and kept in `~/.resolving-door`, or in `~/.resolving-door-replaced` if they came from Resolve's or an assistant's own folders.
 
 ### Windows (beta)
 Needs 64-bit Windows 10 or 11 on an Intel or AMD processor.
@@ -49,12 +49,12 @@ Needs Python 3.11 or newer with venv, ffmpeg and Resolve in `/opt/resolve`, wher
 Everything goes into your home folder and needs no administrator rights. The same scripts as on Windows need a Mac.
 
 ### Uninstall on a Mac or Linux
-`bash uninstall.sh` moves the install folder, the menu script and the agent links to the Trash.
+`bash uninstall.sh` moves the install folder, the menu script and the assistant links to the Trash.
 
 ## It learns how you work
-What you approve and reject is noted on your own computer, in `~/.resolving-door/learned`. When the same choice was right three times in at least two jobs, the agent follows it from then on and tells you. When you change your mind it stops. Say "forget that" to undo one. What it learns is taste: it never loosens the safety rules.
+What you approve and reject is noted on your own computer, in `~/.resolving-door/learned`. When the same choice was right three times in at least two jobs, the assistant follows it from then on and tells you. When you change your mind it stops. Say "forget that" to undo one. What it learns is taste: it never loosens the safety rules.
 
-**Nothing you teach it is collected.** We do not take your skills, preferences or projects. If you already use GitHub you can choose to share a way of working: the agent shows you the exact text, you open a pull request and the maintainers decide whether it goes into the skills. Without GitHub you are never asked.
+**Nothing you teach it is collected.** We do not take your skills, preferences or projects. If you already use GitHub you can choose to share a way of working: the assistant shows you the exact text, you open a pull request and the maintainers decide whether it goes into the skills. Without GitHub you are never asked.
 
 **Updates:** with your permission it looks for a newer version once a week and tells you. It only asks GitHub for the newest version number. Nothing is installed without your yes and what it learned stays.
 
@@ -67,11 +67,11 @@ This repository contains the current skills. Run the installer from the checkout
 
 Start with the [script catalog](skills/resolve-core/references/catalog.md). Run `catalog.py deps` with the installed Python to see optional tools. Local transcription needs faster-whisper and a cached model. Scene reels need Proxymity. Review the GUI layout before granting permission for any screen automation.
 
-## How the agent is kept safe
-`resolve-core` is the first skill an agent reads. It sets the rules: never delete (disable instead), never switch the timeline or page the editor has open, duplicate before a recut, snapshot before and diff after every write, stop and ask when a script says STOP and never say something was listened to when only an API call returned True. Reports separate what was read back from Resolve, what was looked at in stills, what was measured from files and what a person still has to listen to.
+## How the assistant is kept safe
+`resolve-core` is the first skill an assistant reads. It sets the rules: never delete (disable instead), never switch the timeline or page the editor has open, duplicate before a recut, snapshot before and diff after every write, stop and ask when a script says STOP and never say something was listened to when only an API call returned True. Reports separate what was read back from Resolve, what was looked at in stills, what was measured from files and what a person still has to listen to.
 
 ### Team workflow (optional)
-When several people or agents share one project, `resolve-core` describes an `EDITORS.md` claim file and a `HANDOFF.md` log. Working alone, skip them: the guard scripts apply either way.
+When several people or assistants share one project, `resolve-core` describes an `EDITORS.md` claim file and a `HANDOFF.md` log. Working alone, skip them: the guard scripts apply either way.
 
 ## What is tested and what is not
 **In Resolve, on macOS:**
@@ -108,10 +108,10 @@ Each skill's reference files mark claims as [measured] or [inferred].
 | `resolve-handoff-conform` | Handing graded footage to Premiere or a remote editor. |
 | `resolve-finishing` | Routes finishing jobs to colour, audio and editing. |
 | `resolve-media-management` | Bins, imports, metadata, proxies. |
-| `premiere-bridge/` | Optional. Read and edit Premiere Pro timelines from an agent. Has its own installer and [README](premiere-bridge/README.md). |
+| `premiere-bridge/` | Optional. Read and edit Premiere Pro timelines from an assistant. Has its own installer and [README](premiere-bridge/README.md). |
 
 ## Credits and licence
 Apache License 2.0 (`LICENSE`). `resolve_music_cut.py` is a modified derivative of Apache-2.0 code by Sam Wasserman (wassermanproductions.com); two other files use ideas from MIT-licensed projects. See `NOTICE`, `CREDITS.md` and `THIRD_PARTY/`. DaVinci Resolve is a registered trademark of Blackmagic Design Pty. Ltd. Resolving Door is an independent community project and is not affiliated with or endorsed by Blackmagic Design.
 
 ## Contributing
-Forks and pull requests are welcome; read `CONTRIBUTING.md` first. Every merge is reviewed by the maintainer and Markdown changes to a `SKILL.md` get the same scrutiny as code because agents follow them. Report security problems privately (`SECURITY.md`).
+Forks and pull requests are welcome; read `CONTRIBUTING.md` first. Every merge is reviewed by the maintainer and Markdown changes to a `SKILL.md` get the same scrutiny as code because assistants follow them. Report security problems privately (`SECURITY.md`).

@@ -1,6 +1,6 @@
 # Premiere Bridge
 
-Lets a coding agent or script read and edit Premiere Pro timelines through Adobe's own plugin API. Optional part of Resolving Door. macOS and Premiere Pro 25.6 or newer.
+Lets a coding assistant or script read and edit Premiere Pro timelines through Adobe's own plugin API. Optional part of Resolving Door. macOS and Premiere Pro 25.6 or newer.
 
 **This edits live Premiere projects.** Save and duplicate your sequence first.
 

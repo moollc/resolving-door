@@ -21,7 +21,7 @@ For each insert, identify the exact line, place or action it establishes. Separa
 Check repeated source ranges and visually similar shots across the opening, chapter and wrap. Default to fresh coverage. Honour a no-repeat direction across all chapters, including alternate crops of the same action. Where reprises are allowed, explain what changes on the return. Inspect the visible composite around every dialogue join for a brief return to the interview, distracting gestures or a cutaway ending a frame early. Check the whole gesture in motion when possible. Mark still-only reviews explicitly.
 
 ## Cover a jump cut like an editor
-Learned from the editor's own fix (an interview section in a documentary). One example, so treat the numbers as a starting point, not a limit. The agent laid one steady 4.8 s shot from in to out. It hid both jumps and still felt off. The editor used two shots of about 2 s:
+Learned from the editor's own fix (an interview section in a documentary). One example, so treat the numbers as a starting point, not a limit. The assistant laid one steady 4.8 s shot from in to out. It hid both jumps and still felt off. The editor used two shots of about 2 s:
 
 | Frames | Picture | Words under it |
 |---|---|---|
@@ -41,7 +41,7 @@ What to take from it:
 7. **Steady means smooth, not still.** The editor wants slight camera movement on scenic cutaways: a drone pushing in or drifting slowly, so it does not look like a photo. Ranking by least movement picks lifeless shots. Measure push and pan per second separately from shake and look for an even move. The first two used pushed in at about 2 and 5% of the frame per second with almost no shake. Prefer a real camera move to an added zoom.
 
 ### What the editor changed in another scene
-Compared shot by shot with the agent's cut of the same words. Observed choices, with the likely reason:
+Compared shot by shot with the assistant's cut of the same words. Observed choices, with the likely reason:
 - **Show the process, not one long cover.** A work scene went from two shots to three, about 1.3 to 2 s each: wide of the people, hands on the job, then the detail.
 - **Bridge two speakers with a shot that belongs to both.** The new speaker's first words play over people at work, then the speaker appears. The cut is no longer a jump from face to face.
 - **People before scenery.** Lines about community got people arriving and a meeting, not a building or a landscape.

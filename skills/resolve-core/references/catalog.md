@@ -53,9 +53,9 @@ Look here before building anything or searching old sessions. Add a row the day 
 | `apply_360_reframe.py` | Put a flat reframe rig on a 360 (equirectangular) clip of the OPEN timeline. | none | bundle Python | none |
 | `apply_drx.py` | Apply a saved grade (DRX) to the clip under the playhead as a NEW grade version. | none | bundle Python | none |
 | `bcam_sync.py` | bcam_sync.py - Multi-camera AVCHD/MP4 audio-envelope sync against master recordings. | numpy, scipy | bundle Python | ffmpeg, ffprobe |
-| `beat_markers.py` | beat_markers.py - agent seam check. | DaVinciResolveScript, librosa, numpy, scipy | bundle Python | none |
+| `beat_markers.py` | beat_markers.py - assistant seam check. | DaVinciResolveScript, librosa, numpy, scipy | bundle Python | none |
 | `catalog.py` | Build and check the portable script inventory. | none | bundle Python | REDline, cliclick, ffmpeg, ffprobe, osascript, resolve-tool, uvx, zstd |
-| `companions.py` | Tell the agent whether Proxymity (proxies, dailies reels) or DITCopy (camera cards) is installed, or may be offered to the user once. | none | bundle Python | ffmpeg |
+| `companions.py` | Tell the assistant whether Proxymity (proxies, dailies reels) or DITCopy (camera cards) is installed, or may be offered to the user once. | none | bundle Python | ffmpeg |
 | `compound_gui.py` | compound_gui.py: relink and grade the camera clips INSIDE compound clips, from the terminal. | none | bundle Python | osascript |
 | `deliver_and_qa.py` | deliver_and_qa.py - One-command guarded DaVinci Resolve export, sequential Drive upload, old-file rotation, ffprobe audit and Homebrew-safe visual QA contact sheet. | DaVinciResolveScript | bundle Python | ffmpeg, ffprobe |
 | `disable_item.py` | Disable (never delete) timeline items, so a replaced temp clip stays underneath as an alternative. | none | bundle Python | none |
@@ -67,7 +67,7 @@ Look here before building anything or searching old sessions. Add a row the day 
 | `gui_safe.sh` | Safe GUI driving for DaVinci Resolve. | none | macOS | cliclick, osascript |
 | `inout_gate.py` | In/out gate for a shot, run BEFORE the shot is applied to any timeline. | none | bundle Python | ffmpeg |
 | `learn.py` | Learn how this user likes to work from what they approve and reject. | none | bundle Python | none |
-| `markers.py` | Agent bookkeeping only. | none | bundle Python | none |
+| `markers.py` | Assistant bookkeeping only. | none | bundle Python | none |
 | `ocr.js` | names off the Resolve inspector and the Paste Attributes dialog (no tesseract on this machine). | none | macOS | osascript |
 | `place_title.py` | Place an installed Fusion title template, then set its text, as two separate steps. | none | bundle Python | none |
 | `proxy_if_missing.py` | proxy_if_missing.py - "use the original where it exists, the proxy only where it does not" for a render. | DaVinciResolveScript | bundle Python | none |

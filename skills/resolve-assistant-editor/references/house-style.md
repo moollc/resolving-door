@@ -20,4 +20,4 @@ These are example defaults for `resolve-assistant-editor`. Always confirm at the
 
 ## 4. Rough-Cut & Block-ID Timelines
 - **Dedicated shoot timeline (`<Shoot>-Cut-v1`):** Main chapter cut first, followed after a gap by `V2` text-ID'd **Opening Selects** and **Closing Selects** further down on the same timeline.
-- **Master blocks timeline (`<Project>-Blocks-v1`):** `Text+` cards the editor can read, ID'ing every script phase. Markers are agent bookkeeping, not the phase label.
+- **Master blocks timeline (`<Project>-Blocks-v1`):** `Text+` cards the editor can read, ID'ing every script phase. Markers are assistant bookkeeping, not the phase label.

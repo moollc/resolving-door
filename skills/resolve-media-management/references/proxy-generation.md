@@ -46,4 +46,4 @@ Users map camera channels to external (linked) recordings by listening and looki
 - A code comment saying "matches Resolve" is not evidence. Prove the direction on real files before trusting any sync code: cross-correlate the camera's own sound (envelope, 100 Hz) against the recorder file over its whole length, check several clips, then check the finished proxy sample-by-sample against the recorder at the offset (correlation 1.0000 at lag 0 at start, middle and end means no drift; the wrong sign scored 0.009). Synthetic fixtures written with the same assumption pass with either sign and prove nothing.
 - Resolve's offset and the sound correlation differed by about 75 ms on all four clips tested; follow Resolve's number when the goal is to play as it does in Resolve and say so.
 - Add a per-run QA that correlates every output channel against its routed source at the planned offset, so a wrong sync cannot ship silently.
-- Proxymity has its own agent guide. This reference holds the portable lessons.
+- Proxymity has its own assistant guide. This reference holds the portable lessons.

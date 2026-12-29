@@ -11,7 +11,7 @@ Forks and pull requests are welcome. These scripts and skills change real projec
 6. **No personal data.** No real paths, usernames, clip, client or project names, emails or tokens. Use placeholders; the installer fills in `@SKILLS@` and `@PYTHON@`.
 
 ## Skill files (Markdown) are code
-Agents follow `SKILL.md` and reference files. A change there changes what an agent does on every machine that installs this. Keep instructions narrow and verifiable; do not add steps that run downloaded code, send data off the machine, or loosen the rules above. The one download is `updates.py`: only after the user says yes, only our own release and only when its checksum matches.
+Assistants follow `SKILL.md` and reference files. A change there changes what an assistant does on every machine that installs this. Keep instructions narrow and verifiable; do not add steps that run downloaded code, send data off the machine, or loosen the rules above. The one download is `updates.py`: only after the user says yes, only our own release and only when its checksum matches.
 
 ## Sharing what your copy learned
 Nobody has to share anything and nothing is ever collected. If your Resolving Door has learned a way of working that you think others would like, `learn.py share` writes it out without job names. Read it, take out anything private and open a pull request with it. The maintainers decide whether it goes into the skills.

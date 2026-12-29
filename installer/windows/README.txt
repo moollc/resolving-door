@@ -3,8 +3,8 @@ Resolving Door (Windows)
 1. Open "Install Resolving Door.cmd". Keep this folder's files together.
    To look first without changing anything, run it in a terminal with --check
 2. In DaVinci Resolve Studio: Preferences > System > General > External scripting using: Local. Restart Resolve.
-3. Open Workspace > Scripts > Audio QC with a timeline open, or point your coding agent at the skills
-   (the installer links them into .claude\skills and .codex\skills in your user folder when those exist).
+3. Open Workspace > Scripts > Audio QC with a timeline open, or point your coding assistant at the skills
+   (the installer links them into the coding assistant skills folders in your user folder when those exist).
 
 You need: 64-bit Windows 10 or 11 on an Intel or AMD processor, DaVinci Resolve Studio 21 or higher, Python 3.11 or newer,
 ffmpeg and ffprobe. Missing one? The installer says which and prints the winget command.

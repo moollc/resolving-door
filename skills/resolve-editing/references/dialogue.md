@@ -4,7 +4,7 @@
 
 ### Edit Transcript panel on dialogue timelines (mandatory before handoff)
 
-When the user works from **Workspace / Edit Transcript** on a cut that plays dialogue from a **dedicated lane** (Dialogue ISO 1/2, assembly WAV on A1, boom/lav underneath), pool metadata alone is **not** acceptance. Measured on an interview timeline: `GetTranscription()` on the camera MXF and on `dump_timeline.py --transcript` showed words for the last interview, but the panel stayed blank until the editor **soloed the dialogue lane** and **transcribed the clip** in the UI. Agents must never leave that step to the user.
+When the user works from **Workspace / Edit Transcript** on a cut that plays dialogue from a **dedicated lane** (Dialogue ISO 1/2, assembly WAV on A1, boom/lav underneath), pool metadata alone is **not** acceptance. Measured on an interview timeline: `GetTranscription()` on the camera MXF and on `dump_timeline.py --transcript` showed words for the last interview, but the panel stayed blank until the editor **soloed the dialogue lane** and **transcribed the clip** in the UI. Assistants must never leave that step to the user.
 
 **Before** you say transcripts are ready, searchable, or fixed on such a timeline:
 
@@ -108,12 +108,12 @@ Use this on every spoken cut before showing it. The case behind it: a speaker st
    - 23.976 picture in a 24 fps timeline can trim one frame differently from the sound. Read both durations back and correct before placing.
 5. **Choose each join** (straight cut, crossfade or fade): see the join rule below. Never put the same fade on every cut.
 6. **Check every cut:** `word_edges.py check "<timeline>" --out <png>`, then look at the sheet. Fix every IN SOUND or FADE ON SOUND flag, or say why it stays. FALSE START? is a prompt to read the words: short natural phrases trigger it too. `--words` takes about 15 to 20 s per cut, so use `--from` and `--to` for 2 to 4 cuts at a time, one run at a time.
-7. **Report** the cuts with no clean gap (two words run together) so the editor can listen to those first. An agent sees the waveform; it does not hear the cut.
+7. **Report** the cuts with no clean gap (two words run together) so the editor can listen to those first. An assistant sees the waveform; it does not hear the cut.
 
 Run it with the bundle interpreter (numpy, matplotlib and optional faster-whisper). Tested on the old cut, where it found the restart and a sliced trailing "s" and on the fixed cut, where no edge landed in sound. It reads the source file mix; pass `--channel` when the speaker is on one channel.
 
 ### Do not hand over tight trims
-The editor had to extend several trims. The approved cut was compared with the cut list first built from. Some differences came from later agent passes, so read this as the pattern, not a count of the editor's fixes.
+The editor had to extend several trims. The approved cut was compared with the cut list first built from. Some differences came from later assistant passes, so read this as the pattern, not a count of the editor's fixes.
 - **Endings were cut too close.** Six lines ended 4 to 10 frames later in the approved cut. Leave the 8 to 10 frame tail and let the last word finish and the room settle. Shorten it only when another word starts there.
 - **Openings carried stray words.** Three lines started 14 to 23 frames later in the approved cut. Start on the first word that matters, not on a lead-in, a filler or half a restart.
 - **Fewer pieces beat more pieces.** Do not chop a line into fragments to remove small hesitations. If a line needs three or more splices, use another take, or cut the thought.

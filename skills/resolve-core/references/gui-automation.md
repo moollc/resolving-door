@@ -10,7 +10,7 @@ Tools that worked: `cliclick` (/opt/homebrew/bin/cliclick), `osascript` with Sys
 5. Effects: right panel Library, click the search field, `keystroke "a" using command down`, type the effect name; drag it onto the node with `cliclick dd:X,Y dm:... du:X,Y`; the Settings tab then shows its controls.
 6. Drop-down lists: click the field, type the first letters (type-ahead selects, the list scrolls), use key code 125 (down) and 126 (up) to adjust, key code 36 (return) to confirm. Check the field in a screenshot.
 7. Dialogs and keystrokes can land in another app if focus moves: screenshot before typing.
-Afterwards, save, leave the user's open page and timeline as you found them and say what you changed. The scratch project can be deleted (agent test data).
+Afterwards, save, leave the user's open page and timeline as you found them and say what you changed. The scratch project can be deleted (assistant test data).
 
 ## Safe driving rules
 - Use `scripts/gui_safe.sh` for every click, key and type. It refuses to send anything unless Resolve is the frontmost app (a browser window had taken focus and a blind keystroke script had typed into the viewer, creating a stray marker). It also exposes `front`, `drag` and `shot`.

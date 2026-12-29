@@ -49,7 +49,7 @@ Use when the editor sets In/Out marks on a cut and asks to audition alternative 
 2. Search candidate takes in the scene's camera bin. Account for regional accents / dialect transcription drift (one spoken word can appear as two or three different words).
 3. Apply tight editorial handles: DO NOT include director prompts, slate calls ("Three, two, on"), pre-roll pauses, or trailing conversation. Cut tightly to word-level boundaries: 6 to 8 frames head handle (breath/action) and 8 to 10 frames tail handle.
 4. Choose a descriptive NEW timeline name (e.g. `<Project> - <Character> <Line> Audition`). Create it from clips or append, preserving camera sync audio.
-5. Label each take so the editor can read it while cutting: a subtitle cue or a text card with the take number, framing and the line. Markers are agent bookkeeping, not that label.
+5. Label each take so the editor can read it while cutting: a subtitle cue or a text card with the take number, framing and the line. Markers are assistant bookkeeping, not that label.
 6. Switch the active timeline to the new audition timeline, set the playhead to `01:00:00:00` and verify that the editor's original In/Out marks on the main cut were not disturbed.
 
 ## 8. Single-Camera Talking Head Edit (20% Punch-in & Lower Third Comps)
@@ -74,7 +74,7 @@ Use when cutting continuous OBS recordings (keynotes, board sessions, multi-spea
 1. Probe every source file's `Audio Ch` streams (`0:a:0`, `0:a:1`, ...) via `ffmpeg -af volumedetect` before transcribing or extracting audio; exclude silent `-91 dB` buses (`0:a:0` only).
 2. Use Resolve `clip.TranscribeAudio()` on short clips (`<= ~5 min`) and split-chunk parallel `faster-whisper` (`int8`) on `1h+` recordings if Resolve `SpeechAnalyzer` stalls. Do not trust audio clustering alone for room mics: verify speaker handoffs with a low-res contact sheet across suspected boundaries.
 3. Before trimming zero-transcript regions (where audio RMS still shows room sound), extract a `2x2` frame sheet inside those windows to separate live acts/performances (keep) from intermissions or empty-room pauses (trim cleanly via `AppendToTimeline` slice list).
-4. For the agent seam check, place `AddMarker()` cues using `float(tl.GetSetting('timelineFrameRate'))` and check `GetMarkers()` readback + `stills.py --viewer --sheet` across all splice points. If a person needs to read a splice while editing, put the words in subtitles or a text overlay.
+4. For the assistant seam check, place `AddMarker()` cues using `float(tl.GetSetting('timelineFrameRate'))` and check `GetMarkers()` readback + `stills.py --viewer --sheet` across all splice points. If a person needs to read a splice while editing, put the words in subtitles or a text overlay.
 
 ## 10. B-Cam Multi-Clip Sync onto Existing Multi-Segment Timelines
 Use when syncing external camera cards (`AVCHD/*.MTS`, `M4ROOT`, ISO cams) onto an existing master (`V1`) cut or session recording.

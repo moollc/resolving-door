@@ -2,7 +2,7 @@
 
 Proposed team process · Pilot pending
 
-This is a manual playbook for a requested review. Reviewer selection, routing, marker creation and automated checks remain proposals for a pilot. This document grants no permission to run agents, spend credits, send footage, add markers or change Resolve. Follow current project permissions, cost limits and the shared Resolve skills.
+This is a manual playbook for a requested review. Reviewer selection, routing, marker creation and automated checks remain proposals for a pilot. This document grants no permission to run assistants, spend credits, send footage, add markers or change Resolve. Follow current project permissions, cost limits and the shared Resolve skills.
 
 ## Starting or resuming without chat history
 
@@ -37,7 +37,7 @@ Use scripts for repeatable checks. Use moderate reasoning for local edits and cl
 
 Keep the smallest sufficient set of aligned materials. Reuse existing files when they match the revision. Use a screening proxy with stereo mix and a stable frame reference. Mute it for picture review. Where available include aligned dialogue, ambience, music and effects stems, transcript, timeline snapshot, source map, colour audit and technical results. Record unavailable stems and checks. Verify synchronization, channel layout, first and last frames and that the screening mix reflects the submitted edit. Follow Resolve Fairlight permissions for audio inspection.
 
-Record source-map entries with master and child in/out frames, source identity and range, track, channel, retime, beat, builder and owner. Use exclusive outs and identify the timebase for each range. Store notes.json and verification.json beside the brief. A project handoff should point to the active review directory and name the next owner. Never rely on an agent remembering which version was screened.
+Record source-map entries with master and child in/out frames, source identity and range, track, channel, retime, beat, builder and owner. Use exclusive outs and identify the timebase for each range. Store notes.json and verification.json beside the brief. A project handoff should point to the active review directory and name the next owner. Never rely on an assistant remembering which version was screened.
 
 ## Passes and evidence limits
 

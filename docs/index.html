@@ -224,7 +224,7 @@ details p { padding: 0 20px 20px; color: var(--soft); max-width: 780px; }
             <path class="h" d="M36 0H44V4L40 8 36 4ZM39.25 6H40.75V72H39.25Z"/>
           </svg>
       <h1 id="title"><span>Resolving</span> <span class="door">Door</span></h1>
-      <p class="log">Skills and guarded scripts that let an AI coding agent work in DaVinci Resolve Studio without breaking the editor's project.</p>
+      <p class="log">Skills and guarded scripts that let a coding assistant work in DaVinci Resolve Studio without breaking the editor's project.</p>
       <div class="acts">
           <a class="btn main" href="https://github.com/moollc/resolving-door">Get from GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           <a class="btn" href="https://github.com/moollc/resolving-door">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
@@ -240,9 +240,9 @@ details p { padding: 0 20px 20px; color: var(--soft); max-width: 780px; }
   <section class="part wrap" id="inside" aria-labelledby="t1">
     <p class="slug">01 / SKILLS</p>
     <div class="head"><h2 id="t1">Nine skills</h2>
-      <p>Plain Markdown that Claude Code, Codex or a similar agent reads. There is no window: the agent reads the skill, runs the script and reports what it checked.</p></div>
+      <p>Plain Markdown that a coding assistant reads. There is no window: the assistant reads the skill, runs the script and reports what it checked.</p></div>
     <div class="cards">
-      <article class="box"><h3><a href="https://github.com/moollc/resolving-door/tree/main/skills/resolve-core">resolve-core</a></h3><p>Rules, guard scripts and API facts. The first skill an agent reads.</p></article>
+      <article class="box"><h3><a href="https://github.com/moollc/resolving-door/tree/main/skills/resolve-core">resolve-core</a></h3><p>Rules, guard scripts and API facts. The first skill an assistant reads.</p></article>
       <article class="box"><h3><a href="https://github.com/moollc/resolving-door/tree/main/skills/resolve-assistant-editor">resolve-assistant-editor</a></h3><p>Ingest, channel mapping, dailies, metadata and themed selects.</p></article>
       <article class="box"><h3><a href="https://github.com/moollc/resolving-door/tree/main/skills/resolve-editing">resolve-editing</a></h3><p>Cutting, selects, producer notes, titles, music and beat markers, resolve-tool.</p></article>
       <article class="box"><h3><a href="https://github.com/moollc/resolving-door/tree/main/skills/resolve-color">resolve-color</a></h3><p>Grade matching and conform.</p></article>
@@ -261,8 +261,8 @@ details p { padding: 0 20px 20px; color: var(--soft); max-width: 780px; }
 
   <section class="part wrap" id="safe" aria-labelledby="t2">
     <p class="slug">02 / SAFETY</p>
-    <div class="head"><h2 id="t2">How the agent is kept safe</h2>
-      <p><code>resolve-core</code> is the first skill an agent reads. It sets the rules for every change.</p></div>
+    <div class="head"><h2 id="t2">How the assistant is kept safe</h2>
+      <p><code>resolve-core</code> is the first skill an assistant reads. It sets the rules for every change.</p></div>
     <div class="box">
       <div class="ruler" aria-hidden="true"></div>
       <ol class="track">
@@ -271,14 +271,14 @@ details p { padding: 0 20px 20px; color: var(--soft); max-width: 780px; }
         <li class="clip cut"><b>3. Write</b><p>Make the change you asked for.</p></li>
         <li class="clip"><b>4. Diff</b><p>Compare after every write, so you see what changed.</p></li>
       </ol>
-      <p class="stop">When a script says STOP, the agent stops and asks.</p>
+      <p class="stop">When a script says STOP, the assistant stops and asks.</p>
     </div>
     <ul class="rules">
       <li><h3>Never delete</h3><p>Clips are disabled instead.</p></li>
       <li><h3>Never switch your view</h3><p>The timeline and page the editor has open stay open.</p></li>
       <li><h3>Never claim to have listened</h3><p>It doesn't say something was listened to when it was not.</p></li>
     </ul>
-    <p class="team">When several people or agents share one project, <code>resolve-core</code> describes an <code>EDITORS.md</code> claim file and a <code>HANDOFF.md</code> log. Working alone, skip them: the guard scripts apply either way.</p>
+    <p class="team">When several people or assistants share one project, <code>resolve-core</code> describes an <code>EDITORS.md</code> claim file and a <code>HANDOFF.md</code> log. Working alone, skip them: the guard scripts apply either way.</p>
   </section>
 
   <section class="part wrap" id="install" aria-labelledby="t3">
@@ -327,8 +327,8 @@ python3 installer/build_release.py --out ~/resolving-door-build</code></pre><but
     <p class="slug">05 / QUESTIONS</p>
     <div class="head"><h2 id="t5">FAQ</h2></div>
     <details><summary>What does it cost?</summary><p>Free, under the Apache License 2.0. It comes without warranty.</p></details>
-    <details><summary>Can I contribute?</summary><p>Forks and pull requests are welcome. Every merge is reviewed by the maintainer and Markdown changes to a SKILL.md get the same scrutiny as code because agents follow them. Security problems are reported privately.</p></details>
-    <details><summary>Is it related to Proxymity?</summary><p>They are separate tools by the same maker. <a href="https://proxymity.moo.llc">Proxymity</a> is a proxy builder with a window; Resolving Door is for agents and has none.</p></details>
+    <details><summary>Can I contribute?</summary><p>Forks and pull requests are welcome. Every merge is reviewed by the maintainer and Markdown changes to a SKILL.md get the same scrutiny as code because assistants follow them. Security problems are reported privately.</p></details>
+    <details><summary>Is it related to Proxymity?</summary><p>They are separate tools by the same maker. <a href="https://proxymity.moo.llc">Proxymity</a> is a proxy builder with a window; Resolving Door is for assistants and has none.</p></details>
     <details><summary>Can I build it from source?</summary><p>Yes. From a copy of the repository, run <code>python3 installer/build_release.py --out ~/resolving-door-build</code> and use the installer in the folder it makes.</p></details>
   </section>
 </main>

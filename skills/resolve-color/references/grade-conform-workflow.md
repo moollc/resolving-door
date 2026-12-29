@@ -11,7 +11,7 @@ Read with [node workflow](color-node-workflow.md) when clips were added to a tim
 6. Solve offset, warmth and saturation together with a small optimiser and a cap on iterations.
 7. Save, re-export fresh stills, re-measure, then look at one sheet: the clips beside the target clips, start, middle and end frames.
 8. Record values, version names, ids and rollback in the handoff. Take an editors claim; restore playhead, page and marks.
-9. Say plainly who checked what. If one agent measured and also judged, ask the user (or a second reviewer) to look at the sheet.
+9. Say plainly who checked what. If one assistant measured and also judged, ask the user (or a second reviewer) to look at the sheet.
 
 ## Mistakes seen and the guard against each
 | Mistake [measured] | Why it happened | Guard |
@@ -67,7 +67,7 @@ Read with [node workflow](color-node-workflow.md) when clips were added to a tim
 - Restore the playhead after the run (use `finally`) and again if the run is interrupted.
 
 ## 5c. Snapshot-and-rank solver (scripts/grade_conform_solver.py)
-- `search config.json` logs every try (settings, measures, a uniquely named still), stops at a visible tolerance (score under 3) or after `max_tries`, restores the original settings and writes `sheet.jpg`: the reference crop beside the best four tries. A person or the visual agent looks at the sheet, then `apply config.json N` writes that try and saves. Nothing is overwritten, so any try can be restored later. Script syntax checked; the first live run was blocked because the editor had re-cut the timeline (the clip was no longer at the configured start), so treat it as untested on Resolve until one search has run.
+- `search config.json` logs every try (settings, measures, a uniquely named still), stops at a visible tolerance (score under 3) or after `max_tries`, restores the original settings and writes `sheet.jpg`: the reference crop beside the best four tries. A person or the visual assistant looks at the sheet, then `apply config.json N` writes that try and saves. Nothing is overwritten, so any try can be restored later. Script syntax checked; the first live run was blocked because the editor had re-cut the timeline (the clip was no longer at the configured start), so treat it as untested on Resolve until one search has run.
 - Guard: before any solve, confirm the exported stills are the TIMELINE. [measured] After the editor switched the viewer to a source clip, `ExportCurrentFrameAsStill` returned raw source frames (flat, ungraded) for every timecode. Compare one exported frame with a known timeline frame; if they differ, ask the editor to click the timeline viewer, or read items with `MediaPoolItem.ExportFrame` (ungraded, no playhead move) for editorial judgements only.
 - Re-read the item list (start frame, track, name) right before each run; the editor may have moved clips since.
 
@@ -82,4 +82,4 @@ Read with [node workflow](color-node-workflow.md) when clips were added to a tim
 - Always read node labels before choosing a node number and probe it with an identity CDL (unchanged means clean).
 
 ## 7. What a runner may do
-Observe, export and measure are mechanical and read-only: a runner can run them. Writes go through the same script with a claim and a dry run. Choosing the target and the visual judgement stay with the editor or the agent that looks at the sheet and the user has the last say. Do not send frames of children or client projects to free third-party endpoints (numbers only).
+Observe, export and measure are mechanical and read-only: a runner can run them. Writes go through the same script with a claim and a dry run. Choosing the target and the visual judgement stay with the editor or the assistant that looks at the sheet and the user has the last say. Do not send frames of children or client projects to free third-party endpoints (numbers only).
