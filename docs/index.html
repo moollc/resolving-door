@@ -226,10 +226,10 @@ details p { padding: 0 20px 20px; color: var(--soft); max-width: 780px; }
       <h1 id="title"><span>Resolving</span> <span class="door">Door</span></h1>
       <p class="log">Skills and guarded scripts that let an AI coding agent work in DaVinci Resolve Studio without breaking the editor's project.</p>
       <div class="acts">
-          <a class="btn main" href="https://github.com/moollc/resolving-door/releases/download/v0.1.0/ResolvingDoor-0.1.0-macOS.zip">Download for Mac <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></a>
+          <a class="btn main" href="https://github.com/moollc/resolving-door">Get from GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           <a class="btn" href="https://github.com/moollc/resolving-door">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
-      <ul class="facts" aria-label="Release details"><li>Version 0.1.0</li><li>macOS</li><li>Windows: not yet</li><li>Apache License 2.0</li></ul>
+      <ul class="facts" aria-label="Release details"><li>Version 0.2.0</li><li>Downloads not posted yet</li><li><a href="https://github.com/moollc/resolving-door#windows-beta">Windows</a> and <a href="https://github.com/moollc/resolving-door#linux-beta">Linux</a>: beta</li><li>Apache License 2.0</li></ul>
     </div>
     <aside class="warn box marks" aria-labelledby="live">
       <h2 id="live">These scripts edit live Resolve projects.</h2>
@@ -284,29 +284,32 @@ details p { padding: 0 20px 20px; color: var(--soft); max-width: 780px; }
   <section class="part wrap" id="install" aria-labelledby="t3">
     <p class="slug">03 / SETUP</p>
     <div class="head"><h2 id="t3">Install</h2>
-      <p>You need macOS, DaVinci Resolve Studio 21 or higher (external scripting is not in the free version), Python 3.11 or newer (up to 3.13 on Intel Macs) and ffmpeg.</p></div>
+      <p>Ready-made downloads for this version are not posted yet. Get the files from the <a href="https://github.com/moollc/resolving-door">repo</a> and build the installer. On a Mac you need macOS, DaVinci Resolve Studio 21 or higher (external scripting is not in the free version), Python 3.11 or newer (up to 3.13 on Intel Macs) and ffmpeg. Windows and Linux steps are in the <a href="https://github.com/moollc/resolving-door#install">README</a>.</p></div>
     <div class="steps box marks">
       <ol>
-        <li><span class="n">1</span><div><p>Download <a href="https://github.com/moollc/resolving-door/releases/download/v0.1.0/ResolvingDoor-0.1.0-macOS.zip">ResolvingDoor-0.1.0-macOS.zip</a> and unzip it.</p></div></li>
-        <li><span class="n">2</span><div><p>Double-click <code>Install Resolving Door.command</code>.</p><p class="soft">macOS may block it because the file is downloaded and not signed. If it does, use the Terminal line instead.</p></div></li>
+        <li><span class="n">1</span><div><p>Clone <a href="https://github.com/moollc/resolving-door">github.com/moollc/resolving-door</a> and build the installer.</p></div></li>
+        <li><span class="n">2</span><div><p>On a Mac, double-click <code>Install Resolving Door.command</code> in the built package.</p><p class="soft">macOS may block a downloaded file that is not signed. Building from the repo avoids that.</p></div></li>
         <li><span class="n">3</span><div><p>In Resolve, open Preferences &gt; System &gt; General and set External scripting using to Local. Restart Resolve.</p></div></li>
       </ol>
       <div class="cmds">
-        <p class="soft">In Terminal, from the unzipped folder:</p>
-        <div><h3>See what it would use, change nothing</h3><div class="cmd"><pre><code>bash install.sh --check</code></pre><button type="button" data-copy>Copy</button></div></div>
-        <div><h3>Install</h3><div class="cmd"><pre><code>bash install.sh</code></pre><button type="button" data-copy>Copy</button></div></div>
-        <div><h3>Uninstall</h3><div class="cmd"><pre><code>bash uninstall.sh</code></pre><button type="button" data-copy>Copy</button></div></div>
+        <p class="soft">In Terminal:</p>
+        <div><h3>Get the files and build the installer</h3><div class="cmd"><pre><code>git clone https://github.com/moollc/resolving-door.git
+cd resolving-door
+python3 installer/build_release.py --out ~/resolving-door-build</code></pre><button type="button" data-copy>Copy</button></div></div>
+        <div><h3>See what it would use, change nothing</h3><div class="cmd"><pre><code>bash installer/install.sh --check</code></pre><button type="button" data-copy>Copy</button></div></div>
+        <div><h3>Install from the checkout</h3><div class="cmd"><pre><code>bash installer/install.sh</code></pre><button type="button" data-copy>Copy</button></div></div>
+        <div><h3>Uninstall</h3><div class="cmd"><pre><code>bash installer/uninstall.sh</code></pre><button type="button" data-copy>Copy</button></div></div>
       </div>
     </div>
     <div class="after">
       <div><h3>What it changes</h3><p>The installer copies everything to <code>~/.resolving-door</code>, builds one Python environment there, links the skills into <code>~/.claude/skills</code> and <code>~/.codex/skills</code> when those folders exist and adds the Audio QC menu script. It never deletes: anything it replaces is moved aside.</p></div>
-      <div><h3>SHA-256 of the zip</h3><div class="cmd"><pre><code>2bafc2d00e8f9f7d3cb6b7e5e0680eec57f0cdba7bec02e71aae9732f15c11f6</code></pre><button type="button" data-copy>Copy</button></div></div>
+      <div><h3>Posted Mac download</h3><p>The live public release is still <a href="https://github.com/moollc/resolving-door/releases/download/v0.1.0/ResolvingDoor-0.1.0-macOS.zip">ResolvingDoor-0.1.0-macOS.zip</a>, SHA-256 <code>2bafc2d00e8f9f7d3cb6b7e5e0680eec57f0cdba7bec02e71aae9732f15c11f6</code>. That zip is not this version. Checksums for this version will be posted with its downloads.</p></div>
     </div>
   </section>
 
   <section class="part wrap" id="limits" aria-labelledby="t4">
     <p class="slug">04 / TESTING</p>
-    <div class="head"><h2 id="t4">Limits</h2><p>macOS only. Windows is not supported yet.</p></div>
+    <div class="head"><h2 id="t4">Limits</h2><p>Windows and Linux are in beta: the installer and scripts are tested there without Resolve, not yet inside Resolve. The <a href="https://github.com/moollc/resolving-door#windows-beta">README</a> has the steps.</p></div>
     <div class="reels">
       <div><h3>Tested</h3><ul>
         <li>In Resolve Studio 21.2.2 on Apple silicon: the installer, snapshot and diff, clip gain, stills, subtitle placement, Audio QC, Film Crop Bars, <code>stringout</code>, <code>audio --apply</code> and <code>music-cut --import-to-bin</code>.</li>

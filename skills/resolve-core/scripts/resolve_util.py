@@ -272,7 +272,7 @@ def make_contact_sheet(paths, sheet_path, width=640, cols=None):
     cell = 2
     for pth in paths:
         size = subprocess.run([ffprobe, '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
-                               '-of', 'csv=p=0', pth], capture_output=True, text=True, check=True).stdout.strip().split(',')
+                               '-of', 'csv=p=0', pth], capture_output=True, text=True, encoding='utf-8', check=True).stdout.strip().split(',')
         cell = max(cell, 2 * round(width * int(size[1]) / int(size[0]) / 2))
     scaled = ''.join(f'[{i}:v]scale={width}:-2:flags=lanczos,pad={width}:{cell}:0:(oh-ih)/2,setsar=1[s{i}];' for i in range(n))
     if n == 1:

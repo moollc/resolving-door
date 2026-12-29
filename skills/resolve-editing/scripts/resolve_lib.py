@@ -28,7 +28,7 @@ def get_resolve():
     if _resolve_instance is not None:
         return _resolve_instance
     if dvr is None:
-        raise SystemExit("STOP: DaVinciResolveScript module not found at %s" % MODULES_PATH)
+        raise SystemExit("STOP: DaVinciResolveScript module not found (looked in %s and this Python's own folders). Run the Resolving Door installer again." % MODULES_PATH)
     res = dvr.scriptapp("Resolve")
     if not res:
         raise SystemExit("STOP: could not connect to DaVinci Resolve. Is Resolve Studio running with scripting enabled?")

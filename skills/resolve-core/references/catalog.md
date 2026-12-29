@@ -23,6 +23,7 @@ Look here before building anything or searching old sessions. Add a row the day 
 | Reframe to vertical | `resolve-editing/scripts/reframe_vertical.py` | |
 | Place subtitles | `resolve-subtitling/scripts/place_srt.py` | |
 | Export and check files | `resolve-core/scripts/deliver_and_qa.py` | |
+| Make proxies or copy camera cards | `resolve-core/scripts/companions.py` | says whether Proxymity or DITCopy is there or may be offered once |
 | Check what the API can do | `resolve-core/references/api-recipes.md` | |
 
 <!-- GENERATED BELOW by catalog.py build. Do not edit by hand. -->
@@ -37,10 +38,10 @@ Look here before building anything or searching old sessions. Add a row the day 
 | `color_audit.py` | Audit every enabled picture clip across all video tracks and emit full-cut frames for stills.py. | none | bundle Python | none |
 | `fit_reference_look.py` | Fit a 33-point cube LUT to paired source and approved stills. | PIL, numpy | bundle Python | none |
 | `grade_conform_solver.py` | Snapshot-and-rank grade solver for one clip, one node (offset, warmth, saturation). | DaVinciResolveScript, PIL, numpy, scipy | bundle Python | none |
-| `optimiser/chstats.py` | (no description in the file) | PIL, numpy | bundle Python | none |
+| `optimiser/chstats.py` | Colour averages and clipping of still images, printed as JSON. | PIL, numpy | bundle Python | none |
 | `optimiser/clipopt.py` | (no description in the file) | none | bundle Python | none |
 | `optimiser/drive.py` | (no description in the file) | none | bundle Python | none |
-| `optimiser/measure.py` | (no description in the file) | PIL, numpy | bundle Python | none |
+| `optimiser/measure.py` | Measures brightness, clipping and colour patches in stills. | PIL, numpy | bundle Python | none |
 | `score_vs_ref.py` | Score every cut of a regrade against the approved look, from exported stills. | PIL, numpy | bundle Python | none |
 | `skin_check.py` | Skin check on exported stills: luma %, vectorscope hue angle and saturation of a patch. | PIL, numpy | bundle Python | none |
 
@@ -54,6 +55,7 @@ Look here before building anything or searching old sessions. Add a row the day 
 | `bcam_sync.py` | bcam_sync.py - Multi-camera AVCHD/MP4 audio-envelope sync against master recordings. | numpy, scipy | bundle Python | ffmpeg, ffprobe |
 | `beat_markers.py` | beat_markers.py - agent seam check. | DaVinciResolveScript, librosa, numpy, scipy | bundle Python | none |
 | `catalog.py` | Build and check the portable script inventory. | none | bundle Python | REDline, cliclick, ffmpeg, ffprobe, osascript, resolve-tool, uvx, zstd |
+| `companions.py` | Tell the agent whether Proxymity (proxies, dailies reels) or DITCopy (camera cards) is installed, or may be offered to the user once. | none | bundle Python | ffmpeg |
 | `compound_gui.py` | compound_gui.py: relink and grade the camera clips INSIDE compound clips, from the terminal. | none | bundle Python | osascript |
 | `deliver_and_qa.py` | deliver_and_qa.py - One-command guarded DaVinci Resolve export, sequential Drive upload, old-file rotation, ffprobe audit and Homebrew-safe visual QA contact sheet. | DaVinciResolveScript | bundle Python | ffmpeg, ffprobe |
 | `disable_item.py` | Disable (never delete) timeline items, so a replaced temp clip stays underneath as an alternative. | none | bundle Python | none |
@@ -64,6 +66,7 @@ Look here before building anything or searching old sessions. Add a row the day 
 | `guard.py` | Prove what a change did and did not touch. | none | bundle Python | none |
 | `gui_safe.sh` | Safe GUI driving for DaVinci Resolve. | none | macOS | cliclick, osascript |
 | `inout_gate.py` | In/out gate for a shot, run BEFORE the shot is applied to any timeline. | none | bundle Python | ffmpeg |
+| `learn.py` | Learn how this user likes to work from what they approve and reject. | none | bundle Python | none |
 | `markers.py` | Agent bookkeeping only. | none | bundle Python | none |
 | `ocr.js` | names off the Resolve inspector and the Paste Attributes dialog (no tesseract on this machine). | none | macOS | osascript |
 | `place_title.py` | Place an installed Fusion title template, then set its text, as two separate steps. | none | bundle Python | none |
@@ -74,8 +77,10 @@ Look here before building anything or searching old sessions. Add a row the day 
 | `resolve_util.py` | Shared DaVinci Resolve scripting helpers. | DaVinciResolveScript | bundle Python | ffmpeg, ffprobe |
 | `review_grids.py` | Contact sheets from Proxymity scene reels for finding and judging a shot's beat (stills only, nothing is played). | none | bundle Python | ffmpeg |
 | `set_gain.py` | Set clip gain (dB) on audio items and prove it. | none | bundle Python | none |
+| `show_file.py` | Open a finished file or folder in the program the system uses for it, on macOS, Windows and Linux. | none | bundle Python | none |
 | `stills.py` | Export stills of a timeline at chosen frames and a contact sheet. | none | bundle Python | ffmpeg |
 | `timeline_review.py` | Review the cuts on the OPEN timeline in one pass: sample stills across every item, measure motion, build contact sheets. | none | bundle Python | ffmpeg |
+| `updates.py` | Look for a newer Resolving Door once a week, only when the user has said yes to that. | certifi | bundle Python | none |
 
 ### resolve-editing
 

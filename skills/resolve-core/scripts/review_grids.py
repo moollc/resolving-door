@@ -11,11 +11,11 @@
 The reel is the .mov next to the CSV. A clip's offset in the reel is the sum of the frames of the clips above it.
 Needs ffmpeg (no drawtext needed). Tiles are 288 px wide: enough to name the beat and see whether a face reads, not
 enough to judge focus or fine expression, so say so in the report."""
-import argparse, csv, os, subprocess, sys
+import argparse, csv, os, subprocess, sys, tempfile
 
 def load(csvp):
     pos, clips = 0, []
-    for row in csv.DictReader(open(csvp)):
+    for row in csv.DictReader(open(csvp, encoding='utf-8')):
         n = int(row['frames']); clips.append((row['clip'], pos, n)); pos += n
     return csvp[:-4] + '.mov', clips
 
@@ -38,7 +38,7 @@ def main():
     a.add_argument('--rows', type=int, default=11); a.add_argument('--filter', default='')
     b = sub.add_parser('grid'); b.add_argument('csv'); b.add_argument('clip'); b.add_argument('first', type=int)
     b.add_argument('last', type=int); b.add_argument('step', type=int); b.add_argument('out'); b.add_argument('--cols', type=int, default=8)
-    args = ap.parse_args(); reel, clips = load(args.csv); tmp = '/tmp/review_grids_tmp'
+    args = ap.parse_args(); reel, clips = load(args.csv); tmp = os.path.join('/tmp' if os.name == 'posix' else tempfile.gettempdir(), 'review_grids_tmp')
     os.makedirs(tmp, exist_ok=True)
     if args.cmd == 'clips':
         rows = []

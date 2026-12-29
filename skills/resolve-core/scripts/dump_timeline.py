@@ -130,7 +130,7 @@ if __name__ == '__main__':
     if len(pos) < 2:
         raise SystemExit(__doc__)
     d = dump(pos[0], with_transcript=with_tr)
-    json.dump(d, open(pos[1], 'w'), indent=1, default=str)
+    json.dump(d, open(pos[1], 'w', encoding='utf-8'), indent=1, default=str)
     summary(d)
     if with_tr:
         for v in d['video']:

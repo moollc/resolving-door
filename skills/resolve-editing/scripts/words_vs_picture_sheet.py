@@ -9,6 +9,19 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
+FONTS = ['/System/Library/Fonts/Helvetica.ttc', 'arial.ttf', 'LiberationSans-Regular.ttf', 'DejaVuSans.ttf', 'NotoSans-Regular.ttf']
+
+
+def label_font(size):
+    """The first of these that this computer has. Pillow brings a plain one for a computer that has none."""
+    for name in FONTS:
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            continue
+    return ImageFont.load_default(size)
+
+
 def thumbnail(item, frame, fps):
     path = Path(item['path'])
     if path.suffix.lower() in ('.png', '.jpg', '.jpeg'):
@@ -29,8 +42,8 @@ def main():
     ap.add_argument('words', type=Path)
     ap.add_argument('out', type=Path)
     args = ap.parse_args()
-    doc = json.loads(args.map.read_text())
-    words = json.loads(args.words.read_text())
+    doc = json.loads(args.map.read_text(encoding='utf-8'))
+    words = json.loads(args.words.read_text(encoding='utf-8'))
     fps = float(doc['fps'])
     video = doc['video']
     cuts = sorted({0, doc['frames']} | {v[k] for v in video for k in ('start','end')})
@@ -44,7 +57,7 @@ def main():
         else:
             spans.append((a, b, item))
     args.out.mkdir(parents=True, exist_ok=False)
-    font = ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', 14)
+    font = label_font(14)
     for offset in range(0, len(spans), 56):
         page = spans[offset:offset+56]
         captions = [textwrap.wrap(' '.join(w for w, frame in words if a <= frame < b), 31) for a, b, _ in page]

@@ -53,5 +53,32 @@ case $rc in
   11|12|13) echo "warn  install.sh --check exited $rc on this Mac (Resolve, Python or ffmpeg missing here)";;
   *) bad "install.sh --check exited $rc from the unzipped package";;
 esac
+# the Windows package: the same skills, its own installer, no Mac-only parts
+WZIP="$T/dist/ResolvingDoor-$V-Windows.zip"
+wlist=$(unzip -Z1 "$WZIP" 2>/dev/null) || bad "the Windows zip cannot be read"
+for f in install.py "Install Resolving Door.cmd" "Uninstall Resolving Door.cmd" requirements.txt README.txt LICENSE NOTICE CREDITS.md "menu/Audio QC.py" "templates/Edit/Generators/Film Crop Bars.setting"; do
+  echo "$wlist" | grep -qxF "ResolvingDoor-$V-Windows/$f" || bad "the Windows zip is missing $f"
+done
+echo "$wlist" | grep -Eq '\.DS_Store$|__pycache__|premiere-bridge/|install\.sh$|\.command$' && bad "the Windows zip contains junk or Mac-only files"
+unzip -q "$WZIP" -d "$T/wunz"
+W="$T/wunz/ResolvingDoor-$V-Windows"
+diff -rq "$P/skills" "$W/skills" >/dev/null || bad "the skills differ between the two packages"
+[ -n "$(grep -rIlE "$PERS" "$W" 2>/dev/null | head -1)" ] && bad "personal strings in the Windows zip"
+[ "$(grep -c $'\r$' "$W/Install Resolving Door.cmd")" = "$(wc -l < "$W/Install Resolving Door.cmd" | tr -d ' ')" ] || bad "the Windows starter lost its Windows line endings"
+PYTHONDONTWRITEBYTECODE=1 python3 -c 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read())' "$W/install.py" || bad "the Windows installer does not parse"
+# the Linux package: the same skills and installer, no Mac-only or Windows parts, nobody's name on the files
+LTAR="$T/dist/ResolvingDoor-$V-Linux.tar.gz"
+llist=$(tar -tzf "$LTAR" 2>/dev/null) || bad "the Linux download cannot be read"
+for f in install.sh uninstall.sh requirements.txt README.txt LICENSE NOTICE CREDITS.md "menu/Audio QC.py" "templates/Edit/Generators/Film Crop Bars.setting"; do
+  echo "$llist" | grep -qxF "ResolvingDoor-$V-Linux/$f" || bad "the Linux download is missing $f"
+done
+echo "$llist" | grep -Eq '\.DS_Store$|/\._|__pycache__|premiere-bridge/|\.command$|\.cmd$|install\.py$' && bad "the Linux download contains junk or parts for another system"
+tar -tvzf "$LTAR" | grep -qw "$(id -un)" && bad "the Linux download names whoever built it"
+mkdir "$T/lunz" && tar -xzf "$LTAR" -C "$T/lunz"
+L="$T/lunz/ResolvingDoor-$V-Linux"
+diff -rq "$P/skills" "$L/skills" >/dev/null || bad "the skills differ between the Mac and Linux packages"
+[ -n "$(grep -rIlE "$PERS" "$L" 2>/dev/null | head -1)" ] && bad "personal strings in the Linux download"
+for s in install.sh uninstall.sh skills/resolve-core/scripts/gui_safe.sh; do [ -x "$L/$s" ] || bad "$s is not executable in the Linux download"; done
+for s in install.sh uninstall.sh; do bash -n "$L/$s" || bad "$s does not parse"; done
 [ $fail = 0 ] && echo "release checks ok: Resolving Door $V, zip sha256 $(shasum -a 256 "$ZIP" | cut -c1-12)"
 exit $fail

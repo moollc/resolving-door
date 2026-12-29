@@ -18,7 +18,7 @@ import numpy as np
 
 def probe(path):
     j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_type,codec_name,r_frame_rate',
-                                   '-of', 'json', path], capture_output=True, text=True).stdout)
+                                   '-of', 'json', path], capture_output=True, text=True, encoding='utf-8').stdout)
     streams = j['streams']
     dur = float(j['format']['duration'])
     has_audio = any(s['codec_type'] == 'audio' for s in streams)

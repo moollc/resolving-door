@@ -104,7 +104,7 @@ def snapshot(name, path):
     if is_open:
         d['marks'] = tl.GetMarkInOut()
         d['playhead'] = tl.GetCurrentTimecode()
-    json.dump(d, open(path, 'w'), indent=1, default=str)
+    json.dump(d, open(path, 'w', encoding='utf-8'), indent=1, default=str)
     print('snapshot: %d items, end_rel=%d, v1_gaps=%d%s -> %s' % (
         len(d['rows']), d['end_rel'], len(d['v1_gaps']),
         ', marks %s, playhead %s' % (d['marks'], d['playhead']) if is_open else '',
@@ -137,7 +137,7 @@ def parse_ignore_ranges(specs):
 
 
 def diff(name, path, ignore_video, ignore_audio, ignore_subtitle=(), ignore_ranges=(), allow_duration_change=False):
-    before = json.load(open(path))
+    before = json.load(open(path, encoding='utf-8'))
     has_subtitles = before.get('schema', 1) >= 2 or any(r[0] == 'subtitle' for r in before['rows'])
     tl, is_open = get_tl(name)
     now = rows(tl, include_subtitles=has_subtitles)

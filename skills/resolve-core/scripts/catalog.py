@@ -14,7 +14,7 @@ LIB=Path(sysconfig.get_paths()['stdlib'])
 std=set(getattr(sys,'stdlib_module_names',())) or {p.name.split('.')[0] for d in (LIB,LIB/'lib-dynload') if d.is_dir() for p in d.iterdir()}|set(sys.builtin_module_names)
 files=sorted(p for p in R.glob('*/scripts/**/*') if p.suffix in('.py','.sh','.js') and '__pycache__' not in p.parts); local={p.stem for p in files}
 def info(p):
-    s=p.read_text(errors='ignore'); doc=''; imp=set()
+    s=p.read_text(encoding='utf-8',errors='ignore'); doc=''; imp=set()
     if p.suffix=='.py':
         try:
             t=ast.parse(s); doc=(ast.get_docstring(t) or '').strip()
@@ -28,9 +28,9 @@ def info(p):
 def have():
     e={}
     for k,v in ENVS.items():
-        if v.exists(): e[k]=set(sp.run([str(v),'-c','import importlib.util as u;print(*[m for m in %r if u.find_spec(m)])'%PK],capture_output=True,text=True).stdout.split())
+        if v.exists(): e[k]=set(sp.run([str(v),'-c','import importlib.util as u;print(*[m for m in %r if u.find_spec(m)])'%PK],capture_output=True,text=True, encoding='utf-8').stdout.split())
         else: e[k]=None
-    tl={k:shutil.which(k,path=os.environ.get('PATH','')+':/opt/homebrew/bin:/usr/local/bin') for k in TOOLS}
+    tl={k:shutil.which(k,path=os.pathsep.join([os.environ.get('PATH',''),'/opt/homebrew/bin','/usr/local/bin'])) for k in TOOLS}
     hub=H/'.cache/huggingface/hub'; return e,tl,{k:(hub/f'models--{v}').exists() for k,v in MODELS.items()}
 def body():
     o=[MARK,'','## Scripts','']; bad=[]; sk=None
@@ -50,8 +50,8 @@ if __name__=='__main__':
         for name,found in {**tools,**models}.items(): print(name, 'found' if found else 'missing')
         sys.exit(0)
     if len(sys.argv)!=2 or sys.argv[1] not in('build','check'): sys.exit(__doc__)
-    s=C.read_text() if C.exists() else MARK; top=s.split(MARK)[0]; b,bad=body()
-    if sys.argv[1]=='build': C.write_text(top+b)
+    s=C.read_text(encoding='utf-8') if C.exists() else MARK; top=s.split(MARK)[0]; b,bad=body()
+    if sys.argv[1]=='build': C.write_text(top+b,encoding='utf-8')
     elif s!=top+b: bad.append('catalog is out of date: run catalog.py build')
     links=[x for x in re.findall(r'`(resolve-[a-z-]+/[A-Za-z0-9_./-]+)`',top) if not (R/x).exists()]; bad+=[f'link does not exist: {x}' for x in links]
     print(len(files),'scripts;', 'OK' if not bad else 'PROBLEMS:\n- '+'\n- '.join(bad)); sys.exit(bool(bad))

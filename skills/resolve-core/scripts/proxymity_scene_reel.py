@@ -7,7 +7,9 @@ Run with the Proxymity venv python and PYTHONPATH set to the Proxymity app folde
 import argparse, json, os, subprocess, sys, time, uuid
 from pathlib import Path
 
-APP = Path(os.environ.get('PROXYMITY_APP', '~/Library/Application Support/Proxymity/app')).expanduser()
+APP = Path(os.environ.get('PROXYMITY_APP') or (os.path.join(os.environ['LOCALAPPDATA'], 'Proxymity', 'app') if os.name == 'nt'
+                                               else '~/.local/share/Proxymity/app' if sys.platform.startswith('linux')
+                                               else '~/Library/Application Support/Proxymity/app')).expanduser()
 sys.path.insert(0, str(APP))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import resolve_util as ru
@@ -70,13 +72,13 @@ cfg = {'request': {'snapshot': snap, 'duplicates': {}, 'output_root': str(work),
                    'verify_full_hash': False, 'hw_decode': False, 'replicate_levels': 0},
        'report': str(run_dir / 'report.json'), 'progress': str(run_dir / 'progress.json'), 'cancel': str(run_dir / 'CANCEL'),
        'worker_spec': str(run_dir / 'worker.json'), 'voice_pref': str(run_dir / 'voice-off.json')}
-(run_dir / 'voice-off.json').write_text('{"on": false}')
-(run_dir / 'request.json').write_text(json.dumps(cfg, indent=2) + '\n')
+(run_dir / 'voice-off.json').write_text('{"on": false}', encoding='utf-8')
+(run_dir / 'request.json').write_text(json.dumps(cfg, indent=2) + '\n', encoding='utf-8')
 env = dict(os.environ, SPEAK='0', PYTHONPATH=str(APP))
 log = (run_dir / 'worker.log').open('w')
 t0 = time.time()
-rc = subprocess.run(['nice', '-n', '10', sys.executable, '-m', 'proxymity.production_worker', str(run_dir / 'request.json')], cwd=str(APP), env=env, stdout=log, stderr=subprocess.STDOUT).returncode
-rep = json.loads((run_dir / 'report.json').read_text()) if (run_dir / 'report.json').exists() else {}
+rc = subprocess.run([*([] if os.name == 'nt' else ['nice', '-n', '10']), sys.executable, '-m', 'proxymity.production_worker', str(run_dir / 'request.json')], cwd=str(APP), env=env, stdout=log, stderr=subprocess.STDOUT).returncode
+rep = json.loads((run_dir / 'report.json').read_text(encoding='utf-8')) if (run_dir / 'report.json').exists() else {}
 print(f'worker rc={rc} status={rep.get("status")} error={rep.get("error")!r} wall={time.time()-t0:.0f}s run={run_dir}')
 for rl in (rep.get('reels') or {}).get('reels', []):
     print('REEL', rl['file'], rl['frames'], 'frames', rl['seconds'], 's', rl['tracks'], 'audio tracks', 'verified', rl['verified']['ok'])

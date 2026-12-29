@@ -1,7 +1,10 @@
+"""Measures brightness, clipping and colour patches in stills. Run: measure.py request.json result.json"""
 import sys, json, math
 import numpy as np
 from PIL import Image
-req = json.load(open(sys.argv[1]))
+if len(sys.argv) != 3:
+    sys.exit(__doc__)
+req = json.load(open(sys.argv[1], encoding='utf-8'))
 out = {}
 for fr, d in req['frames'].items():
     im = np.asarray(Image.open(d['path']).convert('RGB')).astype(float)/255
@@ -16,4 +19,4 @@ for fr, d in req['frames'].items():
         cb, cr = (b-y)/1.8556, (r-y)/1.5748
         res['patches'][name] = {'y': y, 'hue': math.degrees(math.atan2(cr, cb)) % 360, 'sat': math.hypot(cb, cr)}
     out[fr] = res
-json.dump(out, open(sys.argv[2], 'w'))
+json.dump(out, open(sys.argv[2], 'w', encoding='utf-8'))

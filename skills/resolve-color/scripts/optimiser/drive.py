@@ -2,7 +2,7 @@ import sys, os, json, subprocess, time, math
 from pathlib import Path
 if len(sys.argv) < 2 or sys.argv[1] in ('-h','--help'):
     sys.exit('Supply a reviewed job JSON as the first argument. See the optimiser README.')
-job = json.loads(Path(sys.argv.pop(1)).read_text())
+job = json.loads(Path(sys.argv.pop(1)).read_text(encoding='utf-8'))
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / 'resolve-core' / 'scripts'))
 from resolve_util import connect, timeline_by_name, tc_from_rel
@@ -47,15 +47,15 @@ def export(tag):
         path = '%s/f%s.png' % (d, fr)
         if not p.ExportCurrentFrameAsStill(path): raise SystemExit('export failed')
         req['frames'][fr] = {'path': path, 'patches': v['patches']}
-    json.dump(req, open(d + '/req.json', 'w'))
+    json.dump(req, open(d + '/req.json', 'w', encoding='utf-8'))
     subprocess.run([VPY, str(HERE / 'measure.py'), d + '/req.json', d + '/m.json'], check=True)
-    return json.load(open(d + '/m.json'))
+    return json.load(open(d + '/m.json', encoding='utf-8'))
 # reference: old look stills from pass1
 Path(OPT).mkdir(parents=True, exist_ok=True)
 ref_req = {'frames': {fr: {'path': REF_DIR + '/pass1_%05d.png' % int(fr), 'patches': v['patches']} for fr, v in PATCHES.items()}}
-json.dump(ref_req, open(OPT + '/ref_req.json', 'w'))
+json.dump(ref_req, open(OPT + '/ref_req.json', 'w', encoding='utf-8'))
 subprocess.run([VPY, str(HERE / 'measure.py'), OPT + '/ref_req.json', OPT + '/ref_m.json'], check=True)
-REF = json.load(open(OPT + '/ref_m.json'))
+REF = json.load(open(OPT + '/ref_m.json', encoding='utf-8'))
 def cost(m, detail=False):
     c = 0; parts = {}
     for fr in m:
@@ -87,7 +87,7 @@ if __name__ == '__main__':
             print(json.dumps({'cost': cost(m), 'now': m, 'ref': REF}, indent=1))
         elif mode == 'eval':
             x = [float(v) for v in sys.argv[2].split(',')]
-            apply(x); m = export('eval'); c, parts = cost(m, True); print(round(c, 2), parts); json.dump(m, open(OPT + '/eval_m.json', 'w'))
+            apply(x); m = export('eval'); c, parts = cost(m, True); print(round(c, 2), parts); json.dump(m, open(OPT + '/eval_m.json', 'w', encoding='utf-8'))
         elif mode == 'opt':
             x0 = [float(v) for v in sys.argv[2].split(',')]
             steps = [0.05, 0.04, 0.04, 0.05, 0.02, 0.05, 0.06]
@@ -113,6 +113,6 @@ if __name__ == '__main__':
             b = min(range(N+1), key=lambda i: vals[i])
             print('BEST', vals[b], pts[b], flush=True)
             apply(pts[b]); m = export('best'); print(json.dumps({'cost': cost(m), 'now': m}), flush=True)
-            json.dump({'best': pts[b], 'cost': vals[b]}, open(OPT + '/best.json', 'w'))
+            json.dump({'best': pts[b], 'cost': vals[b]}, open(OPT + '/best.json', 'w', encoding='utf-8'))
     finally:
         tl.SetCurrentTimecode(tc0)

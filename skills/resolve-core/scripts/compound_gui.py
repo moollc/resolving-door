@@ -64,7 +64,7 @@ def log(msg):
 
 
 def sh(args, check=True, capture=False):
-    r = subprocess.run(args, capture_output=True, text=True)
+    r = subprocess.run(args, capture_output=True, text=True, encoding='utf-8')
     if check and r.returncode != 0:
         raise SystemExit('FAIL: %s\n%s%s' % (' '.join(args), r.stdout, r.stderr))
     return r.stdout if capture else None
@@ -75,11 +75,11 @@ def gui(*a):
         log('  [dry] gui ' + ' '.join(str(x) for x in a))
         return
     for attempt in range(4):
-        r = subprocess.run([G] + [str(x) for x in a], capture_output=True, text=True)
+        r = subprocess.run([G] + [str(x) for x in a], capture_output=True, text=True, encoding='utf-8')
         if r.returncode == 0:
             return
         if 'REFUSED' in r.stdout + r.stderr:      # another app (often the terminal) took focus: refocus, retry
-            subprocess.run([G, 'front'], capture_output=True, text=True)
+            subprocess.run([G, 'front'], capture_output=True, text=True, encoding='utf-8')
             time.sleep(0.8)
             continue
         break
@@ -234,7 +234,7 @@ def cmd_plan(a):
     out = {'social': a.social, 'source': a.source, 'bin': a.bin, 'files': files,
            'social_total': social.GetEndFrame() - s0, 'source_total': source.GetEndFrame() - source.GetStartFrame(),
            'jobs': jobs}
-    json.dump(out, open(a.out, 'w'), indent=1)
+    json.dump(out, open(a.out, 'w', encoding='utf-8'), indent=1)
     log('(export kept for inspection: %s)' % tmp)
     log('%d jobs, %d pool files -> %s' % (len(jobs), len(files), a.out))
     for j in jobs:
@@ -245,7 +245,7 @@ def cmd_plan(a):
 
 
 def cmd_import(a):
-    J = json.load(open(a.jobs))
+    J = json.load(open(a.jobs, encoding='utf-8'))
     r, pm, p, _ = api()
     mp = p.GetMediaPool()
     root = mp.GetRootFolder()
@@ -399,7 +399,7 @@ def run_gui(a, fn):
     DRY = a.dry_run
     LOG = os.path.join('/tmp/compound_gui', time.strftime('%Y%m%d_%H%M%S'))
     os.makedirs(LOG, exist_ok=True)
-    J = json.load(open(a.jobs))
+    J = json.load(open(a.jobs, encoding='utf-8'))
     frontmost()
     for j in J['jobs']:
         if a.only and j['compound'] != a.only:
@@ -412,7 +412,7 @@ def cmd_verify(a):
     global LOG
     LOG = os.path.join('/tmp/compound_gui', time.strftime('%Y%m%d_%H%M%S'))
     os.makedirs(LOG, exist_ok=True)
-    J = json.load(open(a.jobs))
+    J = json.load(open(a.jobs, encoding='utf-8'))
     gui('click', *SOCTAB)
     wait(2)
     offs, seen = [], set()
@@ -498,4 +498,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if sys.platform != 'darwin' and not {'-h', '--help'} & set(sys.argv):
+        sys.exit('STOP: this script clicks in the Resolve window with macOS tools, so it only runs on a Mac. Do this step by hand.')
     main()

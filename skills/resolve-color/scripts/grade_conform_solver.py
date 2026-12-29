@@ -100,7 +100,7 @@ def search(cfg):
         assert proj.ExportCurrentFrameAsStill(p), 'export failed'
         m = measure(load(p), cfg); s = score(m, cfg); log.append(dict(n=n, params=x, still=p, score=s, **m))
         print('try %2d score %6.2f off %.4f warm %.4f sat %.3f -> Y %.3f a* %.1f b* %.1f tarp %.1f p99 %.2f' % (n, s, *x, m['Y'], m['a'], m['b'], m['tarp'], m['p99']), flush=True)
-        json.dump(log, open(os.path.join(od, 'log.json'), 'w'), indent=1)
+        json.dump(log, open(os.path.join(od, 'log.json'), 'w', encoding='utf-8'), indent=1)
         if s < 3.0: raise Done      # visible tolerance reached: stop
         return s
     sp = cfg['start_params']
@@ -113,10 +113,12 @@ def search(cfg):
 
 
 def apply(cfg, n):
-    log = json.load(open(os.path.join(cfg['outdir'], 'log.json'))); t = [x for x in log if x['n'] == n][0]
+    log = json.load(open(os.path.join(cfg['outdir'], 'log.json'), encoding='utf-8')); t = [x for x in log if x['n'] == n][0]
     pm, proj, tl, S, it = connect(cfg); setp(it, cfg['node'], t['params']); print('applied try', n, t['params'], 'saved', pm.SaveProject())
 
 
 if __name__ == '__main__':
-    mode, cfgp = sys.argv[1], sys.argv[2]; cfg = json.load(open(cfgp))
+    if len(sys.argv) < 3 or sys.argv[1] not in ('search', 'apply') or (sys.argv[1] == 'apply' and len(sys.argv) < 4):
+        sys.exit(__doc__)
+    mode, cfgp = sys.argv[1], sys.argv[2]; cfg = json.load(open(cfgp, encoding='utf-8'))
     search(cfg) if mode == 'search' else apply(cfg, int(sys.argv[3]))

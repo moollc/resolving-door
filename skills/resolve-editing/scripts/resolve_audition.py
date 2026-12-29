@@ -112,7 +112,7 @@ class ClickResult:
     peak_pct: float = 0.0
 
 
-FFMPEG = shutil.which("ffmpeg") or next((p for p in ("ffmpeg", "/usr/local/bin/ffmpeg") if os.path.exists(p)), None)
+FFMPEG = shutil.which("ffmpeg") or next((p for p in ("/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg") if os.path.exists(p)), None)
 FFPROBE = shutil.which("ffprobe") or next((p for p in ("/opt/homebrew/bin/ffprobe", "/usr/local/bin/ffprobe") if os.path.exists(p)), None)
 # Camera raw formats whose audio only Resolve itself can read.
 RAW_FORMATS = {".r3d": "RED R3D", ".braw": "Blackmagic RAW", ".ari": "ARRI RAW", ".arx": "ARRI RAW", ".crm": "Canon Cinema RAW"}
@@ -140,7 +140,7 @@ def audio_info(path: str) -> _Info:
             try:
                 out = subprocess.run([FFPROBE, "-v", "error", "-select_streams", "a:0", "-show_entries",
                                       "stream=channels,sample_rate,duration", "-of", "json", path],
-                                     capture_output=True, text=True, timeout=30).stdout
+                                     capture_output=True, text=True, encoding="utf-8", timeout=30).stdout
                 st = (json.loads(out).get("streams") or [None])[0]
                 if st and st.get("duration") not in (None, "N/A"):
                     sr = int(st["sample_rate"])

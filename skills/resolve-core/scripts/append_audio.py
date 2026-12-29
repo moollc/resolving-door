@@ -99,7 +99,7 @@ def main():
         if ch_map is not None:
             vcmd += ['-map', f'0:a:{ch_map}']
         vcmd += ['-af', 'volumedetect', '-f', 'null', '-']
-        vres = subprocess.run(vcmd, capture_output=True, text=True)
+        vres = subprocess.run(vcmd, capture_output=True, text=True, encoding='utf-8')
         mm = re.search(r'max_volume:\s*([-\d.inf]+)\s*dB', vres.stderr)
         if vres.returncode != 0 or not mm:
             errs.append('volumedetect failed on %s' % fpath)

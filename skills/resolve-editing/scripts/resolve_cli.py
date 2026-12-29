@@ -50,7 +50,10 @@ def main():
         sys.exit(1)
     target = SCRIPTS_DIR / COMMANDS[cmd][0]
     env = dict(os.environ)
-    env["PYTHONPATH"] = "%s:%s:%s" % (RESOLVE_MODULES, SCRIPTS_DIR, CORE_SCRIPTS)
+    parts = [*([RESOLVE_MODULES] if sys.platform == "darwin" else []), str(SCRIPTS_DIR), str(CORE_SCRIPTS)]
+    if os.environ.get("PYTHONPATH"):
+        parts.append(os.environ["PYTHONPATH"])
+    env["PYTHONPATH"] = os.pathsep.join(parts)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     sys.exit(subprocess.run([str(PYTHON_BIN), str(target)] + sys.argv[2:], env=env).returncode)
 

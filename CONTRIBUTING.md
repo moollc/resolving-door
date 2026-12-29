@@ -11,10 +11,13 @@ Forks and pull requests are welcome. These scripts and skills change real projec
 6. **No personal data.** No real paths, usernames, clip, client or project names, emails or tokens. Use placeholders; the installer fills in `@SKILLS@` and `@PYTHON@`.
 
 ## Skill files (Markdown) are code
-Agents follow `SKILL.md` and reference files. A change there changes what an agent does on every machine that installs this. Keep instructions narrow and verifiable; do not add steps that run downloaded code, send data off the machine, or loosen the rules above.
+Agents follow `SKILL.md` and reference files. A change there changes what an agent does on every machine that installs this. Keep instructions narrow and verifiable; do not add steps that run downloaded code, send data off the machine, or loosen the rules above. The one download is `updates.py`: only after the user says yes, only our own release and only when its checksum matches.
+
+## Sharing what your copy learned
+Nobody has to share anything and nothing is ever collected. If your Resolving Door has learned a way of working that you think others would like, `learn.py share` writes it out without job names. Read it, take out anything private and open a pull request with it. The maintainers decide whether it goes into the skills.
 
 ## A good pull request
-- Says which Resolve version and macOS version you tested on and exactly what you ran and saw. If you could not test something, say so.
+- Says which Resolve version and system you tested on and exactly what you ran and saw. If you could not test something, say so.
 - Keeps one change per request, with the tested commands in the description.
 - Adds or updates the reference note for any new API fact, tagged measured or inferred.
 - Passes `./push-checks.sh` (builds the zip, checks required files, scans for personal strings, parses every script). It is a zsh script, so `bash` can't run it.

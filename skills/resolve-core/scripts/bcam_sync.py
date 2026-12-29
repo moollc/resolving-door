@@ -50,7 +50,7 @@ def ffprobe_info(path):
             "json",
             path,
         ],
-        text=True,
+        text=True, encoding="utf-8",
     )
     data = json.loads(out)
     fmt = data.get("format", {})
@@ -354,7 +354,7 @@ def main():
     compute_overlap_trims(results)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w") as f:
+    with open(args.out, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
 
     for e in results:

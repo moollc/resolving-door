@@ -8,7 +8,7 @@ Reuses a real recording of a recurring line instead of a synthetic voice:
 3. Produces both a clean isolated stem (_Iso_48k24.wav) and a speaker-matched baritone/warmth variant
    (_Matched_48k24.wav) normalized to broadcast loudness (-18.5 LUFS / -2 dBTP, 48 kHz 24-bit mono PCM).
 4. Saves into a dedicated project VO folder, optionally imports into a Resolve Media Pool bin and
-   stacks audition lanes on the open timeline and previews in QuickTime Player (never iTunes/Music).
+   stacks audition lanes on the open timeline and previews them (on a Mac in QuickTime Player, never iTunes/Music).
 """
 
 import argparse
@@ -154,7 +154,10 @@ def main():
             pm.SaveProject()
 
     if args.preview:
-        subprocess.Popen(["open", "-a", "QuickTime Player", matched_wav, iso_wav])
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "resolve-core", "scripts"))
+        from show_file import show_file
+        for wav in (matched_wav, iso_wav):
+            show_file(wav, mac_app="QuickTime Player")
 
 
 if __name__ == "__main__":

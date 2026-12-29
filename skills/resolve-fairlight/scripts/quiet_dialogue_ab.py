@@ -56,7 +56,7 @@ def lufs_tp(x, sr):
         p = os.path.join(d, "x.wav")
         sf.write(p, x, sr, subtype="FLOAT")
         r = subprocess.run(["ffmpeg", "-nostats", "-hide_banner", "-i", p, "-af", "ebur128=peak=true", "-f", "null", "-"],
-                           capture_output=True, text=True).stderr
+                           capture_output=True, text=True, encoding="utf-8").stderr
     i = tp = None
     on = False
     for line in r.splitlines():

@@ -1,18 +1,40 @@
 #!/bin/bash
-# Resolving Door macOS uninstall. Moves the install folder, the Resolve menu script and the agent links to the Trash.
+# Resolving Door uninstall for macOS and Linux. Moves the install folder, the Resolve menu script and the agent links to the Trash.
 # Nothing is deleted. Files the installer replaced stay in ~/.resolving-door-replaced. Usage: bash uninstall.sh
 set -u
 
 say() { printf 'Resolving Door: %s\n' "$*"; }
 
 PREFIX="${RESOLVING_DOOR_PREFIX:-$HOME/.resolving-door}"
-SCRIPTS_DIR="${RESOLVING_DOOR_SCRIPTS_DIR:-$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility}"
-TEMPLATES_DIR="${RESOLVING_DOOR_TEMPLATES_DIR:-$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Templates/Edit/Generators}"
+TRASH_INFO=""
+if [[ "$(uname -s)" == "Linux" ]]; then
+  FUSION="$HOME/.local/share/DaVinciResolve/Fusion"
+  TRASH="${XDG_DATA_HOME:-$HOME/.local/share}/Trash/files"
+  [[ -z "${RESOLVING_DOOR_TRASH:-}" ]] && TRASH_INFO="${TRASH%/files}/info"
+else
+  FUSION="$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion"
+  TRASH="$HOME/.Trash"
+fi
+TRASH="${RESOLVING_DOOR_TRASH:-$TRASH}"
+SCRIPTS_DIR="${RESOLVING_DOOR_SCRIPTS_DIR:-$FUSION/Scripts/Utility}"
+TEMPLATES_DIR="${RESOLVING_DOOR_TEMPLATES_DIR:-$FUSION/Templates/Edit/Generators}"
 while [[ "$PREFIX" != "/" && "$PREFIX" == */ ]]; do PREFIX="${PREFIX%/}"; done
 while [[ "$SCRIPTS_DIR" != "/" && "$SCRIPTS_DIR" == */ ]]; do SCRIPTS_DIR="${SCRIPTS_DIR%/}"; done
-TRASH="${RESOLVING_DOOR_TRASH:-$HOME/.Trash}"
 moved=0
 failed=0
+
+# The note a Linux desktop needs to list an item in its Trash and put it back.
+trash_note() {
+  local path="$1" note="$2" out="" i c LC_ALL=C
+  for ((i = 0; i < ${#path}; i++)); do
+    c="${path:i:1}"
+    case "$c" in
+      [a-zA-Z0-9/._~-]) out+="$c" ;;
+      *) printf -v c '%%%02X' "'$c"; out+="%${c: -2}" ;;
+    esac
+  done
+  printf '[Trash Info]\nPath=%s\nDeletionDate=%s\n' "$out" "$(date +%Y-%m-%dT%H:%M:%S)" > "$note"
+}
 
 move_to_trash() {
   local src="$1" base dest stamp n
@@ -29,11 +51,13 @@ move_to_trash() {
     say "Could not move ${src} to the Trash."
     return 2
   fi
+  [[ -n "$TRASH_INFO" ]] && trash_note "$src" "$TRASH_INFO/$(basename -- "$dest").trashinfo"
   say "Moved ${src} to ${dest}"
   return 0
 }
 
 mkdir -p -- "$TRASH" || { say "Could not create the Trash folder: ${TRASH}"; exit 1; }
+[[ -n "$TRASH_INFO" ]] && mkdir -p -- "$TRASH_INFO"
 
 # Agent links first: only symlinks that point into this install are touched.
 agent_dirs="$HOME/.claude/skills:$HOME/.codex/skills"

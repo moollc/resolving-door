@@ -23,7 +23,10 @@ import json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from resolve_util import current_timeline_named, insert_native_title, set_macro_input, signature  # noqa: E402
 
-TEMPLATE_DIR = os.path.expanduser('~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Templates/Edit/Titles')
+FUSION = os.path.join(os.environ['APPDATA'], 'Blackmagic Design', 'DaVinci Resolve', 'Support', 'Fusion') if os.name == 'nt' else \
+    os.path.expanduser('~/.local/share/DaVinciResolve/Fusion' if sys.platform.startswith('linux') else
+                       '~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion')
+TEMPLATE_DIR = os.path.join(FUSION, 'Templates', 'Edit', 'Titles')
 
 
 def template_installed(name):

@@ -15,7 +15,7 @@ def main():
     args = ap.parse_args()
     if args.out.exists():
         ap.error('use a new output filename')
-    doc = json.loads(args.map.read_text())
+    doc = json.loads(args.map.read_text(encoding='utf-8'))
     rate = float(doc['fps'])
     samples = np.zeros(round(doc['frames'] * 16000 / rate), dtype='f4')
     for item in doc['audio']:

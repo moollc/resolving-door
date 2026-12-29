@@ -14,6 +14,8 @@ pixel comparison proves they match."""
 import sys
 import io
 import base64
+import os
+import tempfile
 import argparse
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -21,7 +23,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).parent))
 from resolve_lib import get_timeline  # noqa: E402
 
-DEFAULT_OUT = Path("/tmp/resolve-stills")
+DEFAULT_OUT = Path("/tmp" if os.name == "posix" else tempfile.gettempdir()) / "resolve-stills"
 
 
 def _tl(name):

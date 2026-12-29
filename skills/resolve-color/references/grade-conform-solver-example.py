@@ -77,6 +77,6 @@ try:
       out[key] = dict(x=x, meas=m, bgC=bg, p99=p99)
 finally:
   tl.SetCurrentTimecode(orig_tc)
-json.dump(out, open(HERE + '/rebalance3-solve.json', 'w'), indent=1)
+json.dump(out, open(HERE + '/rebalance3-solve.json', 'w', encoding='utf-8'), indent=1)
 tl.SetCurrentTimecode(orig_tc)
 print('done')

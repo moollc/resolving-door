@@ -23,6 +23,7 @@ import argparse
 import json
 import os
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -255,7 +256,7 @@ def main():
 
     before = args.snapshot
     if not before:
-        before = f'/tmp/ensure_dialogue_transcripts_{int(time.time())}_before.json'
+        before = os.path.join('/tmp' if os.name == 'posix' else tempfile.gettempdir(), f'ensure_dialogue_transcripts_{int(time.time())}_before.json')
         import subprocess
 
         subprocess.check_call([

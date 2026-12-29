@@ -2,7 +2,7 @@ import sys, os, json, subprocess, math, time
 from pathlib import Path
 if len(sys.argv) < 2 or sys.argv[1] in ('-h','--help'):
     sys.exit('Supply a reviewed job JSON as the first argument. See the optimiser README.')
-job = json.loads(Path(sys.argv.pop(1)).read_text())
+job = json.loads(Path(sys.argv.pop(1)).read_text(encoding='utf-8'))
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / 'resolve-core' / 'scripts'))
 from resolve_util import connect, timeline_by_name, tc_from_rel
@@ -56,7 +56,7 @@ def export(frames, d):
         paths.append(pth)
     return paths
 def stats(paths):
-    out = subprocess.run([VPY, str(HERE / 'chstats.py')] + paths, capture_output=True, text=True, check=True).stdout
+    out = subprocess.run([VPY, str(HERE / 'chstats.py')] + paths, capture_output=True, text=True, encoding='utf-8', check=True).stdout
     return json.loads(out)
 def cost(new, ref):
     c = 0
@@ -92,13 +92,13 @@ def optimise(key, v, x0, iters):
                 for i in range(1, N+1): pts[i] = [pts[0][j] + 0.5 * (pts[i][j] - pts[0][j]) for j in range(N)]; vals[i] = f(pts[i])
     b = min(range(N+1), key=lambda i: vals[i]); apply(it, pts[b]); chk = cost(stats(export(frames, d + '_final')), ref)
     return pts[b], v0, chk
-G = json.load(open(OPT + '/best.json'))['best']
+G = json.load(open(OPT + '/best.json', encoding='utf-8'))['best']
 res = {}
 try:
     for key, v in clips.items():
         t = time.time(); x, c0, c1 = optimise(key, v, G, int(sys.argv[1]))
         res['%s@%d' % (key[1], key[2])] = {'track': key[0], 'x': x, 'cost_global': c0, 'cost_final': c1, 'frames': v['frames']}
         print('%s v%d f%s global %.1f -> %.1f (%.0fs) %s' % (key[1][:14], key[0], v['frames'], c0, c1, time.time() - t, ['%.3f' % q for q in x]), flush=True)
-        json.dump(res, open(OPT + '/clip_results_%s.json' % os.environ.get('CLIP', 'all'), 'w'))
+        json.dump(res, open(OPT + '/clip_results_%s.json' % os.environ.get('CLIP', 'all'), 'w', encoding='utf-8'))
 finally:
     tl.SetCurrentTimecode(tc0)

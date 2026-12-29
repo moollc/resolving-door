@@ -61,7 +61,7 @@ def volumedetect(path, stream_idx=None):
     if stream_idx is not None:
         cmd += ['-map', f'0:a:{stream_idx}']
     cmd += ['-af', 'volumedetect', '-f', 'null', '-']
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8')
     if res.returncode != 0:
         raise RuntimeError(f'ffmpeg volumedetect failed: {res.stderr.strip()}')
     mean_m = re.search(r'mean_volume:\s*([-\d.inf]+)\s*dB', res.stderr)
@@ -75,7 +75,7 @@ def probe_wav(path):
     res = subprocess.run(
         ['ffprobe', '-v', 'error', '-show_entries', 'stream=sample_rate,channels,duration',
          '-of', 'json', path],
-        capture_output=True, text=True, check=True,
+        capture_output=True, text=True, encoding='utf-8', check=True,
     )
     st = json.loads(res.stdout)['streams'][0]
     return int(st['sample_rate']), int(st['channels']), float(st['duration'])
@@ -156,7 +156,7 @@ def main():
                 f'is silent (max_volume={src_max} dB)'
             )
 
-        with open(tmap, 'w') as f:
+        with open(tmap, 'w', encoding='utf-8') as f:
             for st, tt in points:
                 f.write(f'{int(round(st * sr))} {int(round(tt * sr))}\n')
 

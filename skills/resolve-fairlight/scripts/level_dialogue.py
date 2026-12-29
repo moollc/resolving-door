@@ -35,7 +35,7 @@ def measure_ebur128(path, start_sec, dur_sec, stream_idx=None):
     if stream_idx is not None:
         cmd += ["-map", f"0:a:{stream_idx}"]
     cmd += ["-af", "ebur128=peak=true", "-f", "null", "-"]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
     lufs_matches = re.findall(r"I:\s+([-\d.]+)\s+LUFS", proc.stderr)
     peak_matches = re.findall(r"Peak:\s+([-\d.]+)\s+dBFS", proc.stderr)
     lufs = float(lufs_matches[-1]) if lufs_matches else -70.0

@@ -87,4 +87,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if sys.platform != 'darwin' and not {'-h', '--help'} & set(sys.argv):
+        sys.exit('STOP: this script clicks in the Resolve window with macOS tools, so it only runs on a Mac. Do this step by hand.')
     main()

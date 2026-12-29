@@ -68,7 +68,7 @@ def main(a):
     if a[0] == 'apply':
         if doomed and '--force' not in a:
             sys.exit('STOP: %d clips have no original and no usable proxy; the render would still fail' % len(doomed))
-        json.dump([dict(id=c['id'], name=c['name'], full=c['full'], proxy=c['proxy']) for c in both], open(man, 'w'), indent=1)
+        json.dump([dict(id=c['id'], name=c['name'], full=c['full'], proxy=c['proxy']) for c in both], open(man, 'w', encoding="utf-8"), indent=1)
         print('manifest written FIRST: %d links -> %s' % (len(both), man))
         if '--dry-run' in a:
             print('dry run: nothing unlinked'); return
@@ -80,7 +80,7 @@ def main(a):
               (len(still), len(kept), len(only_prox), len(bad)))
         sys.exit(0 if not still and len(kept) == len(only_prox) and not bad else 1)
     if a[0] == 'restore':
-        ent = json.load(open(man)); bad = 0
+        ent = json.load(open(man, encoding="utf-8")); bad = 0
         for e in ent:
             m = byid.get(e['id'])
             if not m or not m.LinkProxyMedia(e['proxy']):

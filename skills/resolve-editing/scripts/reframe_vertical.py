@@ -22,12 +22,15 @@ new timeline open on Edit in the folder it was in. Absolute outdir only. Stills 
 import os
 import sys
 import json
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORE = os.path.join(HERE, '..', '..', 'resolve-core', 'scripts')
 sys.path.insert(0, os.path.abspath(CORE))
 import guard  # noqa: E402
 from resolve_util import connect, timeline_by_name, tc_from_rel, make_contact_sheet  # noqa: E402
+
+TMP = '/tmp' if os.name == 'posix' else tempfile.gettempdir()
 
 
 def parse(argv):
@@ -41,7 +44,7 @@ def parse(argv):
         xmap[k] = float(v)
         i += 1
     samples = int(argv[argv.index('--samples') + 1]) if '--samples' in argv else 1
-    outdir = argv[argv.index('--outdir') + 1] if '--outdir' in argv else '/tmp/reframe_' + new.replace(' ', '_')
+    outdir = argv[argv.index('--outdir') + 1] if '--outdir' in argv else os.path.join(TMP, 'reframe_' + new.replace(' ', '_'))
     if not os.path.isabs(outdir):
         raise SystemExit('STOP: outdir must be absolute.')
     return src, new, w, h, xmap, samples, outdir, '--no-dup' in argv or '--verify' in argv, '--dry-run' in argv, '--verify' in argv
@@ -95,7 +98,7 @@ def main():
         print('%-10s x=%.2f pan=%8.1f%s (limit %.1f)%s' % (row[0], row[2], row[3], '  CLAMPED from %.1f' % row[4] if row[3] != row[4] else '', row[5], '  [now %s]' % round(by_now.get(row[1]), 1) if nodup and cur and cur.GetName() == want_open else ''))
     if dry:
         return
-    snap = '/tmp/reframe_before_%s.json' % src.replace(' ', '_')
+    snap = os.path.join(TMP, 'reframe_before_%s.json' % src.replace(' ', '_'))
     if not nodup:
         guard.snapshot(src, snap)
         tl = cur.DuplicateTimeline(new)
@@ -145,7 +148,7 @@ def main():
     if not nodup:
         print('source guard rc', guard.diff(src, snap, (), ()))
     print('save', 'skipped (verify)' if verify else pm.SaveProject(), '| open:', p.GetCurrentTimeline().GetName(), '|', resolve.GetCurrentPage())
-    json.dump([list(r) for r in plan], open(os.path.join(outdir, 'plan.json'), 'w'))
+    json.dump([list(r) for r in plan], open(os.path.join(outdir, 'plan.json'), 'w', encoding='utf-8'))
 
 
 if __name__ == '__main__':

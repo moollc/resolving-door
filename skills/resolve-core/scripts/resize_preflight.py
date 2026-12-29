@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 sys.path.append("/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules")
 import DaVinciResolveScript as dvr
@@ -48,7 +49,7 @@ def main():
     ap.add_argument("--timeline", required=True, help="Exact open timeline name")
     ap.add_argument("--compare-to", help="Optional reference timeline name to check 1-to-1 edit timing parity")
     ap.add_argument("--picture-track", type=int, default=1, help="Primary live-action picture track (default 1)")
-    ap.add_argument("--out-sheet", default="/tmp/resolve-preflight/preflight_sheet.jpg", help="Output contact sheet JPG")
+    ap.add_argument("--out-sheet", default=os.path.join("/tmp" if os.name == "posix" else tempfile.gettempdir(), "resolve-preflight", "preflight_sheet.jpg"), help="Output contact sheet JPG")
     ap.add_argument("--max-samples", type=int, default=10, help="Max still frames to sample (default 10)")
     args = ap.parse_args()
 

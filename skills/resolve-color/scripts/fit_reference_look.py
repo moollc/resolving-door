@@ -39,7 +39,7 @@ def write_cube(P,path,n=33):
     g=np.linspace(0,1,n)
     pts=np.array([[g[i],g[j],g[k]] for k in range(n) for j in range(n) for i in range(n)])
     o=apply(P,pts)
-    with open(path,'w') as f:
+    with open(path,'w', encoding='utf-8') as f:
         f.write('TITLE "%s"\nLUT_3D_SIZE %d\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n'%(os.path.basename(path)[:-5],n))
         for v in o: f.write('%.6f %.6f %.6f\n'%tuple(v))
 if __name__=='__main__':

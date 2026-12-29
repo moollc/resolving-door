@@ -29,6 +29,7 @@ Read [resolve-core](../resolve-core/SKILL.md) first: its Never list, write check
 ## Standard Pipeline Order
 
 1. **DIT Folder Check (Non-Destructive):**
+   - Cards still to be copied: run `resolve-core/scripts/companions.py cards` and follow what it prints (DITCopy when it is installed, one offer when it is not).
    - Preserve raw camera card trees (`PRIVATE/`, `XDROOT/`) and recorder folders inside chronologically sortable shoot folders. Isolate stray/off-date files into a clearly labeled subfolder (never delete).
 2. **Project & Bins:**
    - Verify Project Gate, create project + root bins (`references/house-style.md` or user-specified) and import camera and audio cards into shoot-labeled sub-bins.
@@ -39,6 +40,7 @@ Read [resolve-core](../resolve-core/SKILL.md) first: its Never list, write check
    - Ensure Resolve is on `media` or `edit` (`TranscribeAudio()` returns `False` on `deliver`).
    - Run sequentially (Resolve queues one job at a time), save transcripts to JSON and `pm.SaveProject()`.
 5. **Proxymity Proxies & Dailies Reels (Background While Editing):**
+   - Run `resolve-core/scripts/companions.py proxies` first and follow what it prints. Without Proxymity make plain proxies as `resolve-media-management/references/proxies.md` says and skip the Proxymity steps below.
    - Confirm Overlay & Look Gate on a 2-clip pilot first.
    - Run via `Workspace > Scripts > Proxymity` or headless `proxymity` (`~/Library/Application Support/Proxymity/venv/bin/python`).
    - **Polyphonic WAV workaround (`proxymity/production.py:145`):** Consolidate same-path/same-offset `1`-channel `linked_audio` entries into `1xNch` in the snapshot and wrap `iter_production_specs` per clip with `try/except StageError`.

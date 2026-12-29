@@ -20,10 +20,13 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 sys.path.append("/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import DaVinciResolveScript as dvr
+from show_file import show_file  # noqa: E402
 
 
 def ffprobe_info(path):
@@ -121,7 +124,8 @@ def main():
     ap = argparse.ArgumentParser(description="Guarded Resolve export + sequential Drive upload + visual QA")
     ap.add_argument("--timeline", required=True, help="Exact open timeline name")
     ap.add_argument("--delivery-dir", required=True, help="Target delivery folder (e.g. Google Drive folder)")
-    ap.add_argument("--stage-dir", default="/tmp/resolve-deliver-stage", help="Local render staging folder")
+    stage = os.path.join("/tmp" if os.name == "posix" else tempfile.gettempdir(), "resolve-deliver-stage")
+    ap.add_argument("--stage-dir", default=stage, help="Local render staging folder")
     ap.add_argument("--width", type=int, required=True, help="Target export width (e.g. 1920 or 1080)")
     ap.add_argument("--height", type=int, required=True, help="Target export height (e.g. 1080, 1440, 1920)")
     ap.add_argument("--fps", default="23.976", help="Export frame rate (default 23.976)")
@@ -132,7 +136,7 @@ def main():
     ap.add_argument("--names", help="Comma-separated short names when using --picture-track/--endcard-track")
     ap.add_argument("--name-prefix", default="Short-", help="Prefix for multi-short basenames")
     ap.add_argument("--name-suffix", default="", help="Suffix for multi-short basenames (e.g. -1080x1920)")
-    ap.add_argument("--qa-sheet", default="/tmp/resolve-deliver-stage/qa_verified.jpg", help="Output visual QA sheet path")
+    ap.add_argument("--qa-sheet", default=os.path.join(stage, "qa_verified.jpg"), help="Output visual QA sheet path")
     ap.add_argument("--allow-underscores", action="store_true", help="Allow underscores in output filenames")
     ap.add_argument("--no-open", action="store_true", help="Do not open Finder/QuickTime on completion")
     ap.add_argument("--dry-run", action="store_true", help="Print resolved export plan and exit without rendering")
@@ -151,7 +155,7 @@ def main():
     if args.full_name:
         jobs.append({"base": args.full_name, "all_frames": True, "mark_in": None, "mark_out": None})
     elif args.spans_json:
-        with open(args.spans_json) as f:
+        with open(args.spans_json, encoding="utf-8") as f:
             for row in json.load(f):
                 base = f"{args.name_prefix}{row['name']}{args.name_suffix}"
                 jobs.append({"base": base, "all_frames": False, "mark_in": int(row["mark_in"]), "mark_out": int(row["mark_out"])})
@@ -184,7 +188,6 @@ def main():
 
     os.makedirs(args.stage_dir, exist_ok=True)
     os.makedirs(args.delivery_dir, exist_ok=True)
-    import tempfile
     qa_tmp = tempfile.mkdtemp(prefix="qa-", dir=args.stage_dir)
 
     original_page = resolve.GetCurrentPage()
@@ -274,9 +277,9 @@ def main():
 
     print(f"[QA] Visual contact sheet: {args.qa_sheet}")
     if not args.no_open:
-        subprocess.Popen(["open", args.delivery_dir])
+        show_file(args.delivery_dir)
         if len(report) == 1:
-            subprocess.Popen(["open", "-a", "QuickTime Player", report[0]["file"]])
+            show_file(report[0]["file"], mac_app="QuickTime Player")
 
     print(f"[DONE] Delivered {len(report)} MP4(s). Review the contact sheet and play the exports before approval.")
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Resolving Door macOS installer. Usage: bash install.sh [--check] [--agents claude,codex|none]
+# Resolving Door installer for macOS and Linux. Usage: bash install.sh [--check] [--agents claude,codex|none]
 #
 # What it does: copies the skills and scripts to ~/.resolving-door, builds one Python environment for them,
 # adds the Audio QC entry to Resolve's Workspace > Scripts menu and links the skills into your coding agent's
@@ -11,9 +11,12 @@
 #   RESOLVING_DOOR_SCRIPTS_DIR  Resolve's Utility scripts folder
 #   RESOLVING_DOOR_AGENT_DIRS   colon-separated skills folders to link into (overrides --agents)
 #   RESOLVING_DOOR_PYTHON       Python 3.11+ to build the environment with
-#   RESOLVING_DOOR_RESOLVE_APP  path to DaVinci Resolve.app
+#   RESOLVING_DOOR_RESOLVE_APP  path to DaVinci Resolve.app, on Linux to its program (default /opt/resolve/bin/resolve)
+#   RESOLVING_DOOR_RESOLVE_MODULES  folder with DaVinciResolveScript.py
 #   RESOLVING_DOOR_SEARCH_DIRS  extra folders searched for python and ffmpeg (default /opt/homebrew/bin:/usr/local/bin)
 set -u
+
+SYSTEM="$(uname -s)"
 
 INSTALL_LOG=""
 PRE_LOG=""
@@ -38,7 +41,30 @@ open_log() {
   INSTALL_LOG="$log"
 }
 
-say_brew_install() {
+# The command that gets python or ffmpeg on this computer.
+say_how_to_get() {
+  local v
+  if [[ "$SYSTEM" == "Linux" ]]; then
+    if command -v apt-get >/dev/null 2>&1; then
+      if [[ "$1" == "ffmpeg" ]]; then say "In a terminal, run: sudo apt install ffmpeg"; return; fi
+      for v in 3.13 3.12 3.11 3.14; do
+        if apt-cache show "python${v}-venv" >/dev/null 2>&1; then say "In a terminal, run: sudo apt install python${v} python${v}-venv"; return; fi
+      done
+      say "In a terminal, run: sudo apt install python3 python3-venv"
+    elif command -v dnf >/dev/null 2>&1; then
+      if [[ "$1" == "ffmpeg" ]]; then
+        say "In a terminal, run: sudo dnf install ffmpeg"
+        say "On Rocky, Alma and Red Hat add the RPM Fusion repository first: https://rpmfusion.org/Configuration"
+      else
+        say "In a terminal, run: sudo dnf install python3.12"
+      fi
+    elif command -v pacman >/dev/null 2>&1; then
+      say "In a terminal, run: sudo pacman -S ${1%@*}"
+    else
+      say "Install ${1%@*} with your system's package manager."
+    fi
+    return
+  fi
   say "In Terminal, run: brew install $1"
   if ! command -v brew >/dev/null 2>&1; then
     say "If that command is not found, install Homebrew from https://brew.sh and run it again."
@@ -83,30 +109,54 @@ list_candidates() {
 python_ok() {
   [[ -n "$1" && -x "$1" && ! -d "$1" ]] || return 2
   # Intel Macs need 3.13 or older: the audio packages have no ready-made Intel builds after that.
-  "$1" -c 'import platform, sys; v = sys.version_info; raise SystemExit(0 if v >= (3, 11) and (platform.machine() != "x86_64" or v < (3, 14)) else 1)' >/dev/null 2>&1
+  # Debian and Ubuntu keep venv in a package of its own, so a Python without it is not usable yet (3).
+  "$1" -c '
+import platform, sys
+v = sys.version_info
+if v < (3, 11) or (sys.platform == "darwin" and platform.machine() == "x86_64" and v >= (3, 14)):
+    raise SystemExit(1)
+try:
+    import ensurepip, venv
+except ImportError:
+    raise SystemExit(3)' >/dev/null 2>&1
+}
+
+copy_tree() {
+  # The target never exists yet, so both make a copy with that name.
+  if [[ "$SYSTEM" == "Darwin" ]]; then ditto "$1" "$2"; else cp -R -- "$1" "$2"; fi
 }
 
 choose_python() {
-  local ver candidate status
+  local ver candidate status no_venv=""
   CHOSEN_PYTHON=""
   if [[ -n "${RESOLVING_DOOR_PYTHON+x}" ]]; then
     python_ok "$RESOLVING_DOOR_PYTHON"
     status=$?
     if [[ "$status" -eq 0 ]]; then CHOSEN_PYTHON="$RESOLVING_DOOR_PYTHON"; return 0; fi
-    say "Python at ${RESOLVING_DOOR_PYTHON} is missing, could not be run, or is not a version this Mac can use (3.11 or newer, up to 3.13 on Intel Macs)."
-    say_brew_install "python@3.13"
+    say "Python at ${RESOLVING_DOOR_PYTHON} is missing, could not be run, or cannot be used (3.11 or newer with venv, up to 3.13 on Intel Macs)."
+    say_how_to_get "python@3.13"
     return 12
   fi
   # 3.13 and 3.12 first: the audio packages ship wheels for them earliest.
-  for ver in python3.13 python3.12 python3.11 python3.14; do
+  # Plain python3 only on Linux: on a Mac without developer tools it opens an install window instead.
+  for ver in python3.13 python3.12 python3.11 python3.14 $([[ "$SYSTEM" == "Linux" ]] && echo python3); do
     while IFS= read -r candidate; do
       [[ -n "$candidate" ]] || continue
-      if python_ok "$candidate"; then CHOSEN_PYTHON="$candidate"; return 0; fi
+      python_ok "$candidate"
+      status=$?
+      if [[ "$status" -eq 0 ]]; then CHOSEN_PYTHON="$candidate"; return 0; fi
+      if [[ "$status" -eq 3 && -z "$no_venv" ]]; then no_venv="$candidate"; fi
     done < <(list_candidates "$ver" "${PATH-}"; list_candidates "$ver" "$SEARCH_DIRS")
   done
+  if [[ -n "$no_venv" ]]; then
+    say "Found Python at ${no_venv}, but its venv part is not installed."
+    ver=$("$no_venv" -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null)
+    if command -v apt-get >/dev/null 2>&1; then say "In a terminal, run: sudo apt install python${ver}-venv"; else say_how_to_get "python@3.13"; fi
+    return 12
+  fi
   say "No suitable Python was found."
   say "Resolving Door needs Python 3.11 or newer (3.12 or 3.13 recommended, 3.14 does not work on Intel Macs). It looks on your PATH and in: ${SEARCH_DIRS}"
-  say_brew_install "python@3.13"
+  say_how_to_get "python@3.13"
   return 12
 }
 
@@ -119,23 +169,28 @@ choose_ffmpeg() {
   [[ -z "$FFMPEG" ]] && say "ffmpeg was not found."
   [[ -z "$FFPROBE" ]] && say "ffprobe was not found."
   say "Resolving Door needs ffmpeg and ffprobe (loudness measurement, audio reading). They are looked up on your PATH and in: ${SEARCH_DIRS}"
-  say_brew_install "ffmpeg"
+  say_how_to_get "ffmpeg"
   return 13
 }
 
 preflight() {
   local os_version py_ver
-  if [[ "$(uname -s)" != "Darwin" ]]; then
-    say "This installer only runs on macOS."
-    return 10
-  fi
-  os_version=$(sw_vers -productVersion 2>/dev/null || true)
-  say "This Mac is running macOS ${os_version:-?}."
+  case "$SYSTEM" in
+    Darwin)
+      os_version=$(sw_vers -productVersion 2>/dev/null || true)
+      say "This Mac is running macOS ${os_version:-?}." ;;
+    Linux)
+      os_version=$(. /etc/os-release 2>/dev/null && printf '%s' "${PRETTY_NAME:-}")
+      say "This computer is running ${os_version:-Linux}." ;;
+    *)
+      say "This installer runs on macOS and Linux. On Windows use the Windows download."
+      return 10 ;;
+  esac
   if [[ "$PREFIX" == *" "* ]]; then
     say "The install folder must not contain spaces (agents run the scripts from it): ${PREFIX}"
     return 16
   fi
-  if [[ ! -d "$RESOLVE_APP" ]]; then
+  if [[ ! -e "$RESOLVE_APP" ]]; then
     say "DaVinci Resolve was not found at: ${RESOLVE_APP}"
     say "Install DaVinci Resolve Studio 21 or higher, or set RESOLVING_DOOR_RESOLVE_APP, then run this installer again."
     return 11
@@ -206,10 +261,20 @@ done
 
 SOURCE=$(cd "$(dirname "$0")" && pwd)
 PREFIX="${RESOLVING_DOOR_PREFIX:-$HOME/.resolving-door}"
-SCRIPTS_DIR="${RESOLVING_DOOR_SCRIPTS_DIR:-$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility}"
-TEMPLATES_DIR="${RESOLVING_DOOR_TEMPLATES_DIR:-$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Templates/Edit/Generators}"
-RESOLVE_APP="${RESOLVING_DOOR_RESOLVE_APP:-/Applications/DaVinci Resolve/DaVinci Resolve.app}"
-RESOLVE_MODULES="/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules"
+if [[ "$SYSTEM" == "Linux" ]]; then
+  FUSION="$HOME/.local/share/DaVinciResolve/Fusion"
+  RESOLVE_APP="${RESOLVING_DOOR_RESOLVE_APP:-/opt/resolve/bin/resolve}"
+  RESOLVE_ROOT="$(dirname "$(dirname "$RESOLVE_APP")")"
+  RESOLVE_MODULES="${RESOLVING_DOOR_RESOLVE_MODULES:-$RESOLVE_ROOT/Developer/Scripting/Modules}"
+  STARTER="install.sh"
+else
+  FUSION="$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion"
+  RESOLVE_APP="${RESOLVING_DOOR_RESOLVE_APP:-/Applications/DaVinci Resolve/DaVinci Resolve.app}"
+  RESOLVE_MODULES="${RESOLVING_DOOR_RESOLVE_MODULES:-/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules}"
+  STARTER="Install Resolving Door.command"
+fi
+SCRIPTS_DIR="${RESOLVING_DOOR_SCRIPTS_DIR:-$FUSION/Scripts/Utility}"
+TEMPLATES_DIR="${RESOLVING_DOOR_TEMPLATES_DIR:-$FUSION/Templates/Edit/Generators}"
 if [[ -z "${RESOLVING_DOOR_SEARCH_DIRS+x}" ]]; then SEARCH_DIRS="/opt/homebrew/bin:/usr/local/bin"; else SEARCH_DIRS="$RESOLVING_DOOR_SEARCH_DIRS"; fi
 while [[ "$PREFIX" != "/" && "$PREFIX" == */ ]]; do PREFIX="${PREFIX%/}"; done
 while [[ "$SCRIPTS_DIR" != "/" && "$SCRIPTS_DIR" == */ ]]; do SCRIPTS_DIR="${SCRIPTS_DIR%/}"; done
@@ -224,7 +289,7 @@ MENU_SCRIPT="${SCRIPTS_DIR}/Audio QC.py"
 if [[ "$MODE" == "install" ]]; then
   if [[ ! -d "$SOURCE/skills" || ! -f "$SOURCE/requirements.txt" || ! -f "$SOURCE/menu/Audio QC.py" ]]; then
     say "This installer cannot see the skills next to it."
-    say "Unzip the download again, keep the files together and run Install Resolving Door.command from that folder."
+    say "Unzip the download again, keep the files together and run ${STARTER} from that folder."
     exit 1
   fi
 fi
@@ -245,15 +310,23 @@ open_log
 say "Installing into: ${PREFIX}"
 
 # ---------------------------------------------------------------- skills and scripts
+UPDATES="$SKILLS_DIR/resolve-core/scripts/updates.py"
+if [[ -x "$VENV_PY" && -f "$UPDATES" ]]; then
+  EDITED=$(RESOLVING_DOOR_PREFIX="$PREFIX" PYTHONDONTWRITEBYTECODE=1 "$VENV_PY" "$UPDATES" changed 2>/dev/null)
+  if [[ "$EDITED" == */* ]]; then
+    say "You changed these skill files since the last install. Your versions are kept in the old skills folder, ask your agent to carry them over:"
+    while IFS= read -r f; do say "  $f"; done <<< "$EDITED"
+  fi
+fi
 move_aside "$SKILLS_DIR" "skills folder" || exit 1
-if ! ditto "$SOURCE/skills" "$SKILLS_DIR"; then
+if ! copy_tree "$SOURCE/skills" "$SKILLS_DIR"; then
   say "Could not copy the skills into: ${SKILLS_DIR}"
   exit 1
 fi
-for f in LICENSE NOTICE CREDITS.md README.txt; do
+for f in LICENSE NOTICE CREDITS.md README.txt VERSION; do
   [[ -f "$SOURCE/$f" ]] && cp -- "$SOURCE/$f" "$PREFIX/$f"
 done
-[[ -d "$SOURCE/THIRD_PARTY" ]] && { move_aside "$PREFIX/THIRD_PARTY" "third-party licences" && ditto "$SOURCE/THIRD_PARTY" "$PREFIX/THIRD_PARTY"; }
+[[ -d "$SOURCE/THIRD_PARTY" ]] && { move_aside "$PREFIX/THIRD_PARTY" "third-party licences" && copy_tree "$SOURCE/THIRD_PARTY" "$PREFIX/THIRD_PARTY"; }
 say "Copied the skills and scripts."
 
 # ---------------------------------------------------------------- Python environment
@@ -270,10 +343,22 @@ if ! "$VENV_PY" -m pip install --disable-pip-version-check --no-input -r "$SOURC
   say "Details are in: ${INSTALL_LOG}"
   exit 14
 fi
+if [[ "$SYSTEM" == "Linux" ]]; then
+  # Lets every script find Resolve's scripting module and library, wherever Resolve is installed.
+  "$VENV_PY" -c '
+import os, sys, sysconfig
+modules, lib = sys.argv[1:]
+with open(os.path.join(sysconfig.get_paths()["purelib"], "resolving_door.pth"), "w", encoding="utf-8") as f:
+    f.write(modules + "\n")
+    if os.path.isfile(lib):
+        f.write("import os; os.environ.setdefault(%r, %r)\n" % ("RESOLVE_SCRIPT_LIB", lib))
+' "$RESOLVE_MODULES" "$RESOLVE_ROOT/libs/Fusion/fusionscript.so" || { say "Could not finish the Python environment."; exit 14; }
+fi
 say "Installed the Python packages."
 
 # ---------------------------------------------------------------- fill in paths, command, menu script
 substitute "$SKILLS_DIR" >>"$INSTALL_LOG" 2>&1
+RESOLVING_DOOR_PREFIX="$PREFIX" PYTHONDONTWRITEBYTECODE=1 "$VENV_PY" "$UPDATES" record >>"$INSTALL_LOG" 2>&1 || say "Could not note the installed files. Updates still work."
 mkdir -p -- "$BIN_DIR"
 move_aside "$BIN_DIR/resolve-tool" "resolve-tool command" || exit 1
 printf '#!/bin/bash\nexec "%s" "%s/resolve-editing/scripts/resolve_cli.py" "$@"\n' "$VENV_PY" "$SKILLS_DIR" > "$BIN_DIR/resolve-tool"
@@ -321,7 +406,7 @@ if [[ "$LINKED" -eq 0 ]]; then
   say "No agent skills folder was linked. To use the skills, point your agent at: ${SKILLS_DIR}"
 fi
 
-xattr -dr com.apple.quarantine "$PREFIX" >>"$INSTALL_LOG" 2>&1 || true
+[[ "$SYSTEM" == "Darwin" ]] && xattr -dr com.apple.quarantine "$PREFIX" >>"$INSTALL_LOG" 2>&1
 
 # ---------------------------------------------------------------- install check
 if ! "$VENV_PY" -c '
@@ -360,5 +445,5 @@ else
   say "Resolve did not answer. That is fine if it is closed. In Resolve, set Preferences > System > General > External scripting using to Local before using the scripts."
 fi
 say "Done. Restart Resolve or reopen Workspace > Scripts to see Audio QC."
-say "Add this to your PATH to use resolve-tool in Terminal: ${BIN_DIR}"
+say "Add this to your PATH to use resolve-tool in a terminal: ${BIN_DIR}"
 exit 0

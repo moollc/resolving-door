@@ -18,7 +18,7 @@ from resolve_util import current_timeline_named
 
 def apply_markers(tl_name, json_path, tag, dry_run=False):
     r, pm, p, tl = current_timeline_named(tl_name)
-    items = json.load(open(json_path))
+    items = json.load(open(json_path, encoding='utf-8'))
     if not isinstance(items, list):
         raise SystemExit('FAIL: JSON must be a list of marker dicts')
     existing = tl.GetMarkers() or {}

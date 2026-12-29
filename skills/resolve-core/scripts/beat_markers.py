@@ -68,7 +68,7 @@ def analyze(items_path, out_path):
     warnings.filterwarnings('ignore')
     import numpy as np, librosa
     from scipy.signal import find_peaks
-    items = json.load(open(items_path)); FPS = items[0]['fps']; sr = 22050; hop = 256; ofps = sr / hop
+    items = json.load(open(items_path, encoding="utf-8")); FPS = items[0]['fps']; sr = 22050; hop = 256; ofps = sr / hop
     import re
     codes = {}; seen = {}
     for i in items:
@@ -143,7 +143,7 @@ def analyze(items_path, out_path):
                 gap = aft[0] - bef[-1]; one = g['P'] * FPS
                 print('  %s cut at frame %d: beats at %d and %d, %d frames apart (one beat = %.1f): beat %s by %.1f frames' %
                       (g['code'], a['end'], bef[-1], aft[0], gap, one, 'late' if gap > one else 'early', abs(gap - one)))
-    json.dump(dict(markers=markers, pieces={g['code']: dict(path=p, P=g['P'], meter=g['meter'], method=g['method'], conf=g['conf']) for p, g in grids.items()}), open(out_path, 'w'))
+    json.dump(dict(markers=markers, pieces={g['code']: dict(path=p, P=g['P'], meter=g['meter'], method=g['method'], conf=g['conf']) for p, g in grids.items()}), open(out_path, 'w', encoding="utf-8"))
     print('plan: %d markers -> %s' % (len(markers), out_path))
 
 
@@ -162,10 +162,10 @@ def main(argv):
         items = dump_items(tl, tracks)
         if not items:
             sys.exit('STOP: no music items found (name a track "Music…" or pass --tracks)')
-        ip = out + '.items.json'; json.dump(items, open(ip, 'w'))
+        ip = out + '.items.json'; json.dump(items, open(ip, 'w', encoding="utf-8"))
         sys.exit(subprocess.run([py, os.path.abspath(__file__), '_analyze', ip, out]).returncode)
     if cmd == 'apply':
-        plan = json.load(open(argv[2])); dry = '--dry-run' in argv
+        plan = json.load(open(argv[2], encoding="utf-8")); dry = '--dry-run' in argv
         # Resolve holds ONE marker per frame: beats of overlapping pieces that round to the same frame are merged
         by = {}
         for m in plan['markers']:

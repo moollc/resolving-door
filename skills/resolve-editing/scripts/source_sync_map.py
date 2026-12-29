@@ -98,7 +98,7 @@ def fmt_tc(seconds, nominal_fps):
 def probe_rate(path):
     try:
         out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate',
-                              '-of', 'default=nw=1:nk=1', path], capture_output=True, text=True, timeout=30).stdout.strip()
+                              '-of', 'default=nw=1:nk=1', path], capture_output=True, text=True, encoding='utf-8', timeout=30).stdout.strip()
         return int(out) if out else None
     except Exception:
         return None

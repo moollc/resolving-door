@@ -1,6 +1,6 @@
 # Editing playbooks
 
-Each playbook assumes you have read resolve-core. `CORE=@SKILLS@/resolve-core/scripts`. Do the steps in order. If a step fails, stop and report; do not skip it. Items marked UNTESTED were written but have not been run against a live project: say so in your report.
+Each playbook assumes you have read resolve-core. `CORE="@SKILLS@/resolve-core/scripts"` (keep the quotes and write `"$CORE/..."`, a folder name can have a space). Do the steps in order. If a step fails, stop and report; do not skip it. Items marked UNTESTED were written but have not been run against a live project: say so in your report.
 
 ## 1. Apply a reference timeline's practices to a new cut
 Use when asked to cut "like X". The reference is the timeline the user names (ask if not named).

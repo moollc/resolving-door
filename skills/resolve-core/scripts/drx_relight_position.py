@@ -3,7 +3,7 @@
 import re, struct, subprocess
 from pathlib import Path
 def body(path):
-    xml=Path(path).read_text()
+    xml=Path(path).read_text(encoding='utf-8')
     m=re.search(r'<Body>([0-9a-fA-F]+)</Body>',xml)
     b=bytes.fromhex(m[1])
     assert b[1:5]==bytes.fromhex('28b52ffd')
@@ -12,7 +12,7 @@ def write(path, data, output):
     xml,m,header,old=body(path)
     assert data!=old
     b=header+subprocess.check_output(['zstd','-q','-c','--no-check',f'--stream-size={len(data)}'],input=data)
-    Path(output).write_text(xml[:m.start(1)]+b.hex()+xml[m.end(1):])
+    Path(output).write_text(xml[:m.start(1)]+b.hex()+xml[m.end(1):], encoding='utf-8')
     assert body(output)[3]==data
 def relocate(src,dst,x,y):
     d=body(src)[3]

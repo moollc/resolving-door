@@ -108,7 +108,7 @@ def main():
         last = '[x%d]' % i
     graph += '%saresample=48000[o]' % last
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-filter_complex', graph, '-map', '[o]', '-c:a', 'pcm_s24le', out], check=True)
-    d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout.strip()
+    d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True, encoding='utf-8').stdout.strip()
     print(json.dumps({'source_s': round(dur, 3), 'loop_s': round(L, 3), 'envelope_score': round(score, 3),
                       'seam_s': round(T, 3), 'level_at_seam_db': round(lv_a, 1), 'level_one_loop_earlier_db': round(lv_b, 1),
                       'repeats': k, 'output': out, 'output_s': float(d)}, indent=1))

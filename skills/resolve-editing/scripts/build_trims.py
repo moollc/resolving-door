@@ -54,7 +54,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    raw_specs = json.load(open(args.specs))
+    raw_specs = json.load(open(args.specs, encoding="utf-8"))
     if not raw_specs:
         raise SystemExit("specs JSON is empty")
 

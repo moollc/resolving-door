@@ -1,6 +1,6 @@
 ---
 name: resolve-media-management
-description: Organize, inspect, ingest, tag, synchronize, or prepare proxies and dailies for DaVinci Resolve media. Use for Media Pool bins and structure, importing assets, source audio mapping, visual metadata and tagging, native transcription inventory, proxy generation and verification and source-versus-proxy checks, rather than ordinary editorial cutting.
+description: Organize, inspect, copy camera cards, ingest, tag, synchronize, or prepare proxies and dailies for DaVinci Resolve media. Use for Media Pool bins and structure, importing assets, source audio mapping, visual metadata and tagging, native transcription inventory, proxy generation and verification and source-versus-proxy checks, rather than ordinary editorial cutting.
 ---
 
 # Resolve media management
@@ -10,6 +10,9 @@ Read [resolve-core](../resolve-core/SKILL.md) first: its Never list, write check
 Copy what worked: when new work should match a result that already succeeded, open the record that produced it and reuse its tool, inputs and shape; name the record. A measurement or a new procedure is not a substitute.
 
 Discover the current project, media and existing organization. Use the user's taxonomy, source paths, IDs, labels and conventions as data; do not prescribe folder names or assume a machine, codec, path, track count or frame rate. Match sources by stable identity and canonical path, not basename alone. Preserve sources, duplicates, metadata, flags, markers, audio mappings, links and existing timeline references. Mark conflicting or missing information unknown rather than guessing. Check the current Resolve version and installed SDK before relying on support claims.
+
+## Copying camera cards
+When the user wants to copy, offload or back up a camera card, first run `../resolve-core/scripts/companions.py cards`. It says whether DITCopy is installed, may be offered once or must not be offered again. Follow what it prints. Do the job either way: a no never stops the copy.
 
 ## Ingest, bin moves, imports
 Plan targets from actual evidence, take the writer claim, snapshot IDs, paths and protected properties, apply only authorized changes, save and independently verify the new parent relationships and unchanged protected data. Do not switch or rebuild timelines merely to organize bins. When importing into a bin, restore the Media Pool folder the user was in. Record provenance of newly imported editorial assets; do not infer date, location, identity or rights from nearby items. An imported file built in the workspace (a generated or extended audio file, for example) is recorded with its source and the script that made it.
@@ -32,6 +35,7 @@ Inventory and sample actual source frames at known times. For fast bulk logging,
 - **Timeline Transcript panel (dialogue ISO timelines):** After placing or refreshing a cut that uses separate dialogue WAVs plus boom/lav, run `../resolve-core/scripts/ensure_dialogue_transcripts.py audit "<timeline>"` before handoff. After approval, `apply` on the open timeline (never hand the user solo + manual transcribe). See `resolve-core/references/api-recipes.md` (Edit Transcript panel vs pool metadata).
 
 ## Proxies and dailies
+Before making proxies or reels run `../resolve-core/scripts/companions.py proxies` once. It says whether Proxymity is installed, may be offered once or must not be offered again. Follow what it prints, then make the proxies either way.
 Read [proxy verification](references/proxies.md); to generate proxies from camera RAW (decode route, vendor decoder, speed, never interrupting the user, testing) also read [proxy generation](references/proxy-generation.md).
 - **Proxymity polyphonic WAV caveat (`proxymity/production.py`):** Resolve represents a polyphonic N-channel WAV linked via `AutoSyncAudio` as N separate `linked_audio` entries each declaring `channels: "1"`, which triggers `StageError: linked audio 1 declares 1 channel(s), ffprobe found N`. Consolidate same-path/same-offset `1`-channel entries into `1xNch` in the snapshot and wrap `iter_production_specs` per clip so one blocker cannot abort a batch.
 Document what was tested, what is unverified and shared usage and cost per local policy.
