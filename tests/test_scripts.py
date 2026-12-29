@@ -89,9 +89,12 @@ class Scripts(unittest.TestCase):
         self.assertEqual(bad, [], 'these call the Mac open command, use show_file')
 
     def test_folders_follow_the_system(self):
-        code = "import sys; sys.platform = '%s'; import place_title; print(place_title.TEMPLATE_DIR.replace(chr(92), '/'))"
+        code = ("import os, sys; sys.platform = '%s'; os.name = 'nt' if sys.platform == 'win32' else 'posix'; "
+                "import place_title; print(place_title.TEMPLATE_DIR.replace(chr(92), '/'))")
         self.assertTrue(run('-c', code % 'linux').stdout.strip().endswith('/.local/share/DaVinciResolve/Fusion/Templates/Edit/Titles'))
         self.assertIn('/Library/Application Support/', run('-c', code % 'darwin').stdout)
+        self.assertIn('/Blackmagic Design/DaVinci Resolve/Support/Fusion/Templates/Edit/Titles',
+                      run('-c', code % 'win32', more={'APPDATA': os.environ.get('APPDATA') or '/tmp/AppData/Roaming'}).stdout.replace('\\', '/'))
 
     def test_a_helper_app_is_offered_once_and_only_when_it_is_missing(self):
         with tempfile.TemporaryDirectory() as d:
