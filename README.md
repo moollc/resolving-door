@@ -74,7 +74,7 @@ Start with the [script catalog](skills/resolve-core/references/catalog.md). Run 
 When several people or assistants share one project, `resolve-core` describes an `EDITORS.md` claim file and a `HANDOFF.md` log. Working alone, skip them: the guard scripts apply either way.
 
 ## Good to know
-- **Resolve versions:** Resolve Studio 21.1 or newer. Version 21.1.0.14 has no `MoveItems`, so title and subtitle placement stop there without changing anything.
+- **Resolve versions:** Resolve Studio 21 or higher. Version 21.1.0.14 has no `MoveItems`, so title and subtitle placement stop there without changing anything.
 - **Windows and Linux:** in beta. Work on a copy of your project.
 - **Premiere:** the [Premiere Bridge](premiere-bridge/README.md) is optional and needs a Mac.
 - **Sound:** loudness and music cuts are measured, not heard. Listen before you deliver.
