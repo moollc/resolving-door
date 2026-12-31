@@ -14,7 +14,7 @@ Read with [proxy verification](proxies.md). Everything here was measured on one 
 | Vendor command-line decoder (RED: REDline, shipped inside REDCINE-X PRO) | no | about 36 fps decode alone | best fit for "never interrupt"; needs a user-installed copy |
 Whole-pipeline speed is limited by the slowest stage (burn-in and the final all-intra encode were the limit at about 17 fps), so report decode-alone and whole-pipeline numbers separately and do not claim "faster than Resolve" from the decode figure.
 
-## Vendor decoder facts (RED REDline 65.2.1, tested)
+## Vendor decoder facts (RED REDline 65.2.1)
 - Licence: business-use, no redistribution. Call a copy the user installed; never bundle it. Read the terms before accepting and accept only when the user explicitly delegates it.
 - Intel-only binary, runs under Rosetta on Apple Silicon (check with `lipo -archs`). There is no `--version`; the banner shows the build. `--help` lists options and the numbering of formats and codecs, which changes between versions.
 - The picture only matched Resolve's decode (45 dB, 0.8/255) with the clip's own metadata: `--useMeta` **and** `--metaIgnoreFrameGuide` (`--useMeta` alone returns the frame-guide crop at full size). Default settings were warm (19 dB); IPP2 and FLUT variants were far off (13-17 dB) under a non-managed Rec.709 project. Re-measure the target if the project is ACES or colour-managed.
@@ -29,7 +29,7 @@ Whole-pipeline speed is limited by the slowest stage (burn-in and the final all-
 3. Real runs: a whole multi-segment clip, several sizes, a broken tool forcing the fallback, the off switch, cancel mid-decode (no process, work folder or output left) and the real worker on several clips with burn-in and final encode. Compare against the previous route on the same clips; if the comparison is disturbed, say so.
 4. Read back the user's Resolve state (timeline, page, temp timelines/presets) before and after; leave a window the user has open running; never kill it.
 5. Tests must not wipe shared module state (a `_state.clear()` removed the Resolve clip index); reset only the flag under test.
-6. Log the build, the measurements with the exact commands, what was not tested and the sources (research doc with VERIFIED/PEER/ESTIMATE tags and a bibliography).
+6. Log the build, the measurements with the exact commands, what is still open and the sources (research doc with VERIFIED/PEER/ESTIMATE tags and a bibliography).
 7. Shell traps met: BSD `sed -i` needs an empty suffix argument, zsh does not word-split unquoted variables, newer ffmpeg uses `-fps_mode` not `-vsync`.
 
 ## Hearing and seeing channels while mapping (playback lessons)

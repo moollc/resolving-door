@@ -38,7 +38,7 @@ Chain order, top to bottom: input CST (camera log to the working space) -> grade
 - Extra nodes for halation, grain, glow work better after the Rec.709 conversion (masterclass); Dehancer works in Rec.709 or DWG.
 - Check scopes first, play the whole clip (never grade from frame one) and compare each node on/off.
 
-## 5b. Applying this to our RED (KOMODO) clips in the current non-managed project (inference, not yet tried on our footage; fuller detail and sources in [red-ipp2.md](red-ipp2.md))
+## 5b. Applying this to our RED (KOMODO) clips in the current non-managed project ([inferred], try it on one clip first; fuller detail and sources in [red-ipp2.md](red-ipp2.md))
 1. Read the project and timeline colour settings (section 4) and do not change them.
 2. Work on a duplicate timeline. Build the input node by hand once on one R3D clip: CST input RED Log3G10 and its RED gamut, output DaVinci Wide Gamut Intermediate (or straight to Rec.709 Gamma 2.4 for a simple chain); add the output conversion to Rec.709 Gamma 2.4 (2.2 for web, ask which the deliverable is) near the end. Copy the node only to other RED clips.
 3. Check scopes, play the whole clip, toggle each node on and off, look at stills, show 2 or 3 clips before scaling.

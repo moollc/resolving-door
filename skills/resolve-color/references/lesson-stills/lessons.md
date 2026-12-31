@@ -158,7 +158,7 @@ Two lessons by two colourists. Use these timecodes to locate the steps in your o
 - 13:15: settings at low strength
 
 
-## How this reads for our RED footage (a reading, not from the videos, not tried on our footage)
+## How this reads for our RED footage ([inferred], a reading, not from the videos)
 
 - Both lessons grade from camera log (ARRI LogC in the masterclass, S-Log3 in Secrets). For R3D the same idea applies with the RED log and gamut as the CST input. Set that up in the first node and keep the output conversion near the end (stills 05, 09).
 - Keep the print or look LUT last, so every node above it works on the wide, unclipped image (stills 05, 11).

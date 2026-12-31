@@ -63,7 +63,7 @@ Resolve's Python API does not expose waveform sample data or loudness measuremen
 8. **Project Saving:**
    Save via `resolve.GetProjectManager().SaveProject()`. (Do not call `proj.Save()`, which is unavailable on the project instance). Always release the writer claim in `EDITORS.md` when done.
 
-## Music beds (tested on a test project)
+## Music beds
 - Start from the project's music plan (cue map and shortlist) and name the line you followed. Stock files in the project folder are auditions until the owners approve the track and licence.
 - A track shorter than the picture: `scripts/loop_extend.py track.mp3 <target seconds> out.wav`. It finds the loop length (whole bars), puts the seam at a quiet moment that is also quiet one loop earlier and crossfades 50 ms. The output goes in the workspace; the source is never touched. [measured: 81.8 s track to 102.9 s, loop 21.10 s = 8 bars at about 91 BPM, seam 58.25 s, no spike in the 20 ms RMS around the seam.] This checks the waveform only: a person must listen to the seam. Do not time-stretch a track to fit.
 - Level by loudness, not by gain number. Measure the source (`ffmpeg -i f -af ebur128=peak=true -f null -`) and compute LUFS + clip gain for the reference bed. [measured: Reference bed -16.4 LUFS at -4.7 dB = about -21 LUFS under dialogue; a -11.5 LUFS track needed -9.6 dB for the same bed.] Then judge against the actual dialogue; levels alone do not prove the mix.

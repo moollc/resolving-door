@@ -1,6 +1,6 @@
 # Animated Fusion titles with Inspector controls (macro templates)
 
-Tested on Resolve 21.1 (Reference pop title). Tags: [measured] seen on the real project.
+Written for Resolve 21.1 (Reference pop title). Tags: [measured] seen on the real project.
 
 ## Pick the right object
 - A standalone `fu.NewComp()` cannot become a timeline title and Resolve's Fusion cannot render from script (`comp.Render` returns False, `comp.SaveAs` and `comp.Paste` do nothing). Build and test on the real timeline, or build a macro in a scratch comp for installing.

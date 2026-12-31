@@ -7,7 +7,7 @@ description: Subtitles and captions in DaVinci Resolve. Use for running CreateSu
 
 Read [resolve-core](../resolve-core/SKILL.md) first: its Never list, write checklist, `guard.py` and report format apply here.
 
-## Resolve 21 API facts (verified on 21.2.0.6)
+## Resolve 21 API facts [measured, 21.2.0.6]
 - `Timeline.CreateSubtitlesFromAudio(...)` runs asynchronously; poll `Project.GetCreateSubtitlesFromAudioStatus()['JobStatus']` (the key is `'JobStatus'`, not `'state'`).
 - Existing `Subtitle` `TimelineItem` text cannot be edited via API (`SetName()` returns `False`, `GetProperties()` is `{}`).
 - `Timeline.Export(path, resolve.EXPORT_SRT)` and `Timeline.ImportIntoTimeline(srt_path)` return `False` for `.srt`.

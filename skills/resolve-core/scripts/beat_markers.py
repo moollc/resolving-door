@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""beat_markers.py - agent seam check. Marks musical beats for the agent, not as a script the editor reads.
+"""beat_markers.py - assistant seam check. Marks musical beats for the agent, not as a script the editor reads.
 If a person needs words on screen, use subtitles or a text overlay.
 
 Mark every musical beat of the music on the OPEN timeline as timeline markers.

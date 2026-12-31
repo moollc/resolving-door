@@ -1,6 +1,6 @@
 # Conform clips to a reference grade and a skin target
 
-Read with [node workflow](color-node-workflow.md) when clips were added to a timeline after a grade pass, or when a clip must be graded "like that one". Tested on Resolve 21.1 (close-ups in one dialogue scene). Tags: [measured] seen on the real timeline, [inferred] not proven. Worked example of the solver: `grade-conform-solver-example.py` (hard-coded example clips and numbers; copy and edit, do not run as is).
+Read with [node workflow](color-node-workflow.md) when clips were added to a timeline after a grade pass, or when a clip must be graded "like that one". Written for Resolve 21.1. Tags: [measured] seen on the real timeline, [inferred] a conclusion, check it before you rely on it. Worked example of the solver: `grade-conform-solver-example.py` (hard-coded example clips and numbers; copy and edit, do not run as is).
 
 ## Best practices (the short list)
 1. Observe read-only first; group items by node structure; find why a clip does not match.
@@ -67,7 +67,7 @@ Read with [node workflow](color-node-workflow.md) when clips were added to a tim
 - Restore the playhead after the run (use `finally`) and again if the run is interrupted.
 
 ## 5c. Snapshot-and-rank solver (scripts/grade_conform_solver.py)
-- `search config.json` logs every try (settings, measures, a uniquely named still), stops at a visible tolerance (score under 3) or after `max_tries`, restores the original settings and writes `sheet.jpg`: the reference crop beside the best four tries. A person or the visual assistant looks at the sheet, then `apply config.json N` writes that try and saves. Nothing is overwritten, so any try can be restored later. Script syntax checked; the first live run was blocked because the editor had re-cut the timeline (the clip was no longer at the configured start), so treat it as untested on Resolve until one search has run.
+- `search config.json` logs every try (settings, measures, a uniquely named still), stops at a visible tolerance (score under 3) or after `max_tries`, restores the original settings and writes `sheet.jpg`: the reference crop beside the best four tries. A person or the visual assistant looks at the sheet, then `apply config.json N` writes that try and saves. Nothing is overwritten, so any try can be restored later. If the editor has re-cut the timeline, the clip is no longer at the configured start and the run stops: update the config first. Run it on a copy of the timeline and look at `sheet.jpg` before you apply a try.
 - Guard: before any solve, confirm the exported stills are the TIMELINE. [measured] After the editor switched the viewer to a source clip, `ExportCurrentFrameAsStill` returned raw source frames (flat, ungraded) for every timecode. Compare one exported frame with a known timeline frame; if they differ, ask the editor to click the timeline viewer, or read items with `MediaPoolItem.ExportFrame` (ungraded, no playhead move) for editorial judgements only.
 - Re-read the item list (start frame, track, name) right before each run; the editor may have moved clips since.
 

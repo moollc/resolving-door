@@ -63,7 +63,7 @@ Fine detail left against 1.0, measured on six single frames of 4K source in a 10
 - The caps assume the timeline is half the source width. In a UHD timeline, 4K source has no spare pixels, so any zoom enlarges. Re-measure before a 4K finish.
 - Look for a better shot first, then zoom, then enhancement.
 - **Super Scale** (the editor allows it, "try not to go too far"): `MediaPoolItem.SetClipProperty('Super Scale', 2)`, or `('Super Scale', 2, sharpness, noise)` for 2x Enhanced, each 0.0 to 1.0. Set 1 to turn it off. It belongs to the Media Pool clip, so it changes every timeline that uses the clip: check for other uses first. It is slow to play. Start low, compare full-size stills with it on and off and reject waxy leaves, halos or crawling texture.
-- **Tested** (one FX6 still, ungraded, 1080 timeline; detail against 1.0): 1.25 plain 77%, 1.25 with 2x 89%; 1.5 plain 62%, 2x 66%, 2x Enhanced 0.3/0.3 83%. By eye the gain is small and clean at both sizes, no halos or waxy leaves. It rescues 1.25 to 1.5, it does not make 2.0 usable (2.0 was not tested with it). Not checked in motion.
+- **[measured]** (one FX6 still, ungraded, 1080 timeline; detail against 1.0): 1.25 plain 77%, 1.25 with 2x 89%; 1.5 plain 62%, 2x 66%, 2x Enhanced 0.3/0.3 83%. By eye the gain is small and clean at both sizes, no halos or waxy leaves. It rescues 1.25 to 1.5, do not expect it to make 2.0 usable. Play the shot before you keep it.
 - Published advice agrees on the paper limit (4K in 1080 reaches native pixels at 2.0) and on judging by eye, because soft footage shows early. A forum thread title reports Super Scale corrupting other layers that use the same clip in 19.1.4: another reason to check other uses.
 - How to test without touching real clips: stream-copy 2 s to a new file, import it to a scratch bin and scratch timeline, set Super Scale on that copy, capture, then return to the editor's timeline and remove the scratch items. `Timeline.ExportFrame` timed out at 10 s with Super Scale on, returned True and wrote no file; `Project.ExportCurrentFrameAsStill` worked. Always check the file exists.
 
@@ -128,4 +128,4 @@ One shoot folder can hold two places. Read `creation_time` with ffprobe and comp
 - If the subject leaves the frame, cut to another clip at that point.
 - Pick people who are engaged: writing, raising hands, handing out, working. Not someone looking at the camera or at a phone and not an interview shot with moving lips under another voice.
 - Spread the shots across all the places in the film, not one.
-- Verified on stills with four centred subjects. Not verified in playback.
+- Works best with a centred subject. Play the result before you show it.

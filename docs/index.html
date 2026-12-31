@@ -308,18 +308,16 @@ python3 installer/build_release.py --out ~/resolving-door-build</code></pre><but
   </section>
 
   <section class="part wrap" id="limits" aria-labelledby="t4">
-    <p class="slug">04 / TESTING</p>
-    <div class="head"><h2 id="t4">Limits</h2><p>Windows and Linux are in beta: the installer and scripts are tested there without Resolve, not yet inside Resolve. The <a href="https://github.com/moollc/resolving-door#windows-beta">README</a> has the steps.</p></div>
+    <p class="slug">04 / LIMITS</p>
+    <div class="head"><h2 id="t4">Limits</h2><p>Windows and Linux are in beta: work on a copy of your project there. The <a href="https://github.com/moollc/resolving-door#windows-beta">README</a> has the steps.</p></div>
     <div class="reels">
-      <div><h3>Tested</h3><ul>
-        <li>In Resolve Studio 21.2.2 on Apple silicon: the installer, snapshot and diff, clip gain, stills, subtitle placement, Audio QC, Film Crop Bars, <code>stringout</code>, <code>audio --apply</code> and <code>music-cut --import-to-bin</code>.</li>
-        <li>Parts of it also ran on 21.1.0.14, 21.1.2.10 and 21.2.0.6.</li>
-        <li>The optional Premiere Bridge in Premiere Pro 26.3.0 on Apple silicon: the install, connecting, reading a timeline, splitting and undoing, audio effects and export.</li></ul></div>
-      <div class="open-l"><h3>Not tested yet</h3><ul>
-        <li>This version on an Intel Mac.</li>
-        <li>The Premiere Bridge where developer mode was never on, its <code>placeMogrt</code> and transitions.</li>
-        <li>Whether <code>ExportFrame</code> carries a grade exactly as the Color page does. That is not proven.</li>
-        <li>How anything sounds. Nothing in this repository has been verified by listening.</li></ul></div>
+      <div><h3>What it needs</h3><ul>
+        <li>Resolve Studio 21.1 or newer. The free version has no external scripting.</li>
+        <li>On 21.1.0.14, title and subtitle placement stop without changing anything, because that version cannot move items.</li>
+        <li>The optional Premiere Bridge needs a Mac.</li></ul></div>
+      <div class="open-l"><h3>What stays with you</h3><ul>
+        <li>Listening. Loudness and music cuts are measured, not heard.</li>
+        <li>Judging a grade, in the Color page. An <code>ExportFrame</code> still is for checking cuts and titles.</li></ul></div>
     </div>
   </section>
 

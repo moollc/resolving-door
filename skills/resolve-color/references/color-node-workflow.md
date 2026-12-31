@@ -23,7 +23,7 @@ Scripting can set CDL, LUTs, labels and enabled state on nodes that exist, add a
 
 1. Build one clip by hand in the GUI, or generate a grade file with an offline grade-file codec if one is installed. Export a still of the hand-built node and decode it: plugin parameters (including dropdown choices) are stored as readable identifiers and decoding a real node is the only reliable way to learn them. Never guess a plugin encoding on a live project; a malformed write can crash the application. Save the project first and stop at the first failed return.
 2. Copy that clip's grade to the others with the copy-grades call, or apply the generated grade file to each clip graph. Verify node count, tools per node and LUT per node by readback on every clip.
-3. Applying a grade file to a color group graph was refused even for the application's own export in the tested version; test it, do not assume.
+3. Applying a grade file to a color group graph was refused even for the application's own export. Try it on a copy, do not assume.
 4. A grade copy replaces the target's graph, including its input transform. Copying across cameras overwrites the other camera's input node, so copy within a camera and set the other camera up separately.
 5. A generated multi-node file can drop plugin data from the first node if built through a merge helper that regenerates existing nodes; verify by decoding the generated file before applying it.
 

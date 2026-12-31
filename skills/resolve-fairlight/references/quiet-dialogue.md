@@ -1,6 +1,6 @@
 # Lift quiet or whispered dialogue without touching the rest of the mix
 
-For a mix that is approved except for one or two soft voices that are hard to hear. Status: method researched and measured, **not yet confirmed by ear**. Until the user has picked a variant by listening, say "not listened".
+For a mix that is approved except for one or two soft voices that are hard to hear. The numbers come from measurement, **the ear decides**. Until the user has picked a variant by listening, say "not listened".
 
 ## Rule of scope
 Only the clips the user named change. Every other sample of the mix must stay identical to the approved render and the script proves it (`outside_windows_max_diff`). A louder fader on the clip alone is not the answer when the clip is already near full scale (measured: a line at -0.4 dBTP went over 0 dBTP with +2 dB).
@@ -21,7 +21,7 @@ Only the clips the user named change. Every other sample of the mix must stay id
 - Then `python3 scripts/quiet_dialogue_ab.py --voice v.wav --music m.wav --out /abs/dir --window name:startFrame:endFrame ... --reference approved_mix.wav`. It writes original and soft, medium, strong versions, prints the voice-minus-music gap, mix LUFS and true peak per window and the outside-the-windows identity check. It levels the processed voice back to the clip's own loudness before adding the variant's net gain, because the compressor otherwise lowers the voice (the first run dropped it by 8 LUFS).
 - Send the full-length audition files to the user and wait for the ear pick. Apply only the picked variant. Report: measured, not listened until they pick.
 
-## What to expect from the variants (measured on two soft lines, not listened)
+## What to expect from the variants (measured on two soft lines)
 The voice sat 13 to 18 LU above the music in the original and was still hard to follow. Soft: same loudness, about 2 dB lower peak. Medium: about +0.9 LU. Strong: about +1.9 LU, with the peak still under -1 dBTP. Outside the windows every sample was identical.
 
 ## Citations

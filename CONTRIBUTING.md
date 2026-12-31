@@ -6,7 +6,7 @@ Forks and pull requests are welcome. These scripts and skills change real projec
 1. **Never delete.** Scripts disable, move aside or unlink; they do not remove an editor's clips, files or timelines. Installers move replaced files aside (`*.old-<time>`).
 2. **Guard every write.** A script that changes a project must be usable between `guard.py snapshot` and `guard.py diff`, read back what it wrote and print what it did. A script that fails prints STOP or FAIL and exits 1 without half-finishing.
 3. **Do not touch what the editor has open.** No timeline or page switching, no keyboard shortcuts, no taking focus, unless the command says so and needs an explicit flag.
-4. **Say what was checked.** Claims in a skill or a report are tagged: read back from Resolve, looked at in stills, measured from files, not listened to, or not proven. "The API returned True" is not proof.
+4. **Say what was checked.** Claims in a skill or a report are tagged: read back from Resolve, looked at in stills, measured from files, not listened to, or inferred. "The API returned True" is not proof.
 5. **Dry run first** where a write is large (`--dry-run`).
 6. **No personal data.** No real paths, usernames, clip, client or project names, emails or tokens. Use placeholders; the installer fills in `@SKILLS@` and `@PYTHON@`.
 

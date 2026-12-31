@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent bookkeeping only. A person editing does not read markers.
+"""Assistant bookkeeping only. A person editing does not read markers.
 Put words they need on screen as subtitles or a text overlay.
 
 Guarded timeline markers: apply from JSON, list, or remove by customData tag.

@@ -48,7 +48,7 @@ When the user accepts a reusable improvement to the editing, audio, color, media
 - Guess a project, timeline, track, format, timecode or camera setting from an example. Read it from the project.
 
 ## Research first, then test here
-For a quality limit, tool setting or technique you are unsure of: search online first (maker's manual, then working editors), then test it on this project's own footage, then write the rule with both. Do not set a rule from numbers alone and say what was not tested.
+For a quality limit, tool setting or technique you are unsure of: search online first (maker's manual, then working editors), then test it on this project's own footage, then write the rule with both. Do not set a rule from numbers alone and tell the user what still needs a check.
 
 ## Labels a person can read
 Timeline markers are for assistants. Use them to tag, find, or remove something later, or to check a beat grid. Do not use a marker as the note a person reads while cutting. When the editor needs to know what a bite says, put the words on screen: subtitle cues, a generated text overlay, or both. Subtitles stay readable on the edit without covering the picture. A text overlay is for a label that should sit on the image. A marker list is not a script.
@@ -88,7 +88,7 @@ All in `@SKILLS@/resolve-core/scripts/`. Absolute paths only. Use the bundle int
 | `disable_item.py` | Disables (or re-enables) items; never deletes. |
 | `apply_drx.py` | Applies a saved grade (DRX) to the clip under the playhead as a NEW version: adds the version, `Graph.ApplyGradeFromDRX`, reads nodes back, optional verification stills with each OFX node off, then returns to the previous version. `--dry-run` first. Never edits existing versions. |
 | `apply_360_reframe.py` | Puts a flat reframe rig (sphere + camera, Fusion comp) on a 360 clip of the OPEN timeline: `<timeline> <clip contains> [--fov --pan --tilt --roll] [--dry-run]`. Refuses a wrong open timeline or a clip that already has the rig. Notes: `references/360-reframe.md`. |
-| `drx_relight_position.py INPUT.drx OUTPUT.drx X Y` | Changes a saved Relight point in a DRX without opening Resolve. Coordinates are normalized with Y from the bottom. Requires zstd. Verified with a relocated preview on one frame. Apply only to a new version using apply_drx.py. |
+| `drx_relight_position.py INPUT.drx OUTPUT.drx X Y` | Changes a saved Relight point in a DRX without opening Resolve. Coordinates are normalized with Y from the bottom. Requires zstd. Look at one frame after applying. Apply only to a new version using apply_drx.py. |
 | `beat_markers.py plan` / `apply` / `remove` | Assistant seam check. Marks every beat of the music on the open timeline (bar starts red), per piece, from the source audio. `plan` is read-only and prints each edit seam with how many frames the beat is off across the cut; `apply` merges same-frame beats, tags markers `beatgrid`, reads back; `remove` deletes only those. Needs a venv with librosa (see API recipes). Not a substitute for words the editor can read. |
 | `timeline_review.py` | One-pass in/out review of the OPEN timeline: samples stills across every cut on a track, measures motion (first, last, mean per 12 frames, flags static shots) and builds contact sheets. About 50 s for 8 shots, no page or timeline switch, playhead restored. Machine half only: write the visual verdict yourself. |
 | `proxy_if_missing.py status` / `apply` / `restore` | "Original where it exists, proxy only where it does not" for a render: unlinks the proxy on clips whose original file is present, keeps it where the original is missing. Manifest written first, readback, proxy files untouched; `restore` relinks. See API recipes, "Full resolution media not found". |
@@ -114,7 +114,7 @@ Never spend more than 30 seconds fighting an unsupported Resolve API dead-end. U
 Facts you will need are in [API recipes](references/api-recipes.md) (append end frame is exclusive, stills: use `Timeline.ExportFrame`, gain is `AudioVolume`, fades are `SetFades`, titles land on the lowest unlocked track). Where older notes disagree, that file wins.
 
 ## On Windows and Linux (beta)
-Not yet tried inside Resolve on Windows or Linux: work on a duplicate of the project and check every readback.
+Work on a duplicate of the project and check every readback.
 - Run scripts with the bundle Python (`@PYTHON@`), not the system one: it knows where Resolve's scripting module is.
 - Put every path in quotes, because a user name can have a space. In PowerShell a command that starts with a quoted path needs `&` in front.
 - On Windows, where a page says `/tmp`, use the user's temp folder (`%TEMP%`). Output paths must be absolute, for example `D:/exports/check.json`.

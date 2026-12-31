@@ -35,7 +35,7 @@ Tool order is API, then MCP, then GUI. The DaVinci Resolve MCP is only a wrapper
 ### compound_gui.py: the terminal tool for the compound steps
 `scripts/compound_gui.py` plus `scripts/ocr.js` wrap everything above. TEMPORARY WORKAROUND: delete both and this section, when a Resolve release lets the scripting API relink or grade inside compound clips (re-check `get_whats_new` and the release notes on every update, then try `plan`).
 - `plan` (API only: exports the timeline as a DRT, reads each compound's container XML, matches compounds by length, finds the same-named clip in the graded source timeline), `import` (API only), `conform` and `grade` (GUI, each step OCR-checked, stops with a screenshot on a mismatch), `verify` (stills, checksum duplicate check), `cleanup`, `calib`, `--dry-run`, `--only <compound>`.
-- Proven on the commercial shorts: 8 clips in 7 compounds, conform and grade each run through the tool and checked by dialog OCR plus stills. Not proven: another machine, another display layout, more than 7 video tracks in a compound, more than 8 pool clips (split into bins of 8).
+- Limits: up to 7 video tracks in a compound and 8 pool clips in a bin (split more into bins of 8). On another machine or display layout run `calib` first, then check the stills of the first compound before you go on.
 - OCR reads I, l, 1, | and O, 0 inconsistently in file names, so names are compared with those characters removed. The Terminal window steals focus now and then, so every click refocuses and retries on REFUSED. Compound tab labels can appear inside the timeline tab title ("Car" in "EndCards"), so tab checks use whole words.
 
 ## Power Windows, tracking and face masks (worked example)

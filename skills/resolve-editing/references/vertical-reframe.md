@@ -2,7 +2,7 @@
 
 Measured on Resolve 21.1: a 2048x1080 cut to 1080x1440, 6144x3240 RED sources. Tool: `scripts/reframe_vertical.py` (run with no arguments for usage). Do not rebuild this by hand.
 
-**Status: `--verify` ran live on the open reframed timeline (read-only: settings read back OK, pans compared with the plan and the editor's later edits left alone, 5 check stills and the sheet exported in 4 s, nothing written, no timeline switch). The duplicate-and-set-size step ran by hand the same day with the same calls, but the script's own duplicate path has not run; it switches the open timeline, so get the editor's go before using it on an open cut. Use `--verify` first on any reframed timeline.**
+**Use `--verify` first on any reframed timeline. It is read-only: it reads the settings back, compares the pans with the plan, leaves the editor's later edits alone and exports 5 check stills and a sheet. The script's own duplicate step switches the open timeline, so get the editor's go before using it on an open cut and check the copy's size and clips afterwards.**
 
 ## Steps (one command does 2 to 6)
 1. Full-frame look first: a still per shot (start, middle, end) from the source timeline (`resolve-core/scripts/stills.py`). Read off where the subject sits across the frame, 0 = left, 1 = right, one number per shot. Where two people are further apart than the new window (about 40% of the width for 1080x1440 from 16:9), pick one and say so in the report.

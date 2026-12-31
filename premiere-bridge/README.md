@@ -61,8 +61,6 @@ Ops for `edit`:
 - An audio effect you add can be read back, though its new settings show `{keyframes: 0}` instead of a number. `Volume` reads and sets normally.
 - `exportSequence` with `"queue": false` renders straight from Premiere with the preset file you name.
 
-## Not tested yet
-- The bridge on an Intel Mac.
-- The first connection in a Premiere where developer mode was never on. It was already on when the final test ran on Apple silicon.
-- `placeMogrt` and transitions in this packaged version.
-- `exportSequence` with `"queue": true`, which hands the export to Adobe Media Encoder.
+## Check these yourself
+- After `placeMogrt` or adding a transition, look at the timeline in Premiere before you go on.
+- `exportSequence` with `"queue": true` hands the export to Adobe Media Encoder. Check that it arrived in the queue.

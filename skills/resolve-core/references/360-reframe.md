@@ -1,4 +1,4 @@
-# Flat reframes from 360 clips in Resolve (verified, Resolve Studio 21.2.2)
+# Flat reframes from 360 clips in Resolve (Resolve Studio 21.2.2)
 
 Source: Insta360 Studio "360 Video" export, 7680x3840 equirectangular, H.265, native 29.97 (never conform the file).
 Studio's flat export has no 10-bit option for H.265 (8-bit yuvj420p, full range). ProRes 422 is the only 10-bit export.

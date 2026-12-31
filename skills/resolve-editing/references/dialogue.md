@@ -110,7 +110,7 @@ Use this on every spoken cut before showing it. The case behind it: a speaker st
 6. **Check every cut:** `word_edges.py check "<timeline>" --out <png>`, then look at the sheet. Fix every IN SOUND or FADE ON SOUND flag, or say why it stays. FALSE START? is a prompt to read the words: short natural phrases trigger it too. `--words` takes about 15 to 20 s per cut, so use `--from` and `--to` for 2 to 4 cuts at a time, one run at a time.
 7. **Report** the cuts with no clean gap (two words run together) so the editor can listen to those first. An assistant sees the waveform; it does not hear the cut.
 
-Run it with the bundle interpreter (numpy, matplotlib and optional faster-whisper). Tested on the old cut, where it found the restart and a sliced trailing "s" and on the fixed cut, where no edge landed in sound. It reads the source file mix; pass `--channel` when the speaker is on one channel.
+Run it with the bundle interpreter (numpy, matplotlib and optional faster-whisper). It finds restarts and sliced trailing sounds. It reads the source file mix; pass `--channel` when the speaker is on one channel.
 
 ### Do not hand over tight trims
 The editor had to extend several trims. The approved cut was compared with the cut list first built from. Some differences came from later assistant passes, so read this as the pattern, not a count of the editor's fixes.
@@ -133,7 +133,7 @@ Fading every join makes the sound drop out for a moment each time. Decide join b
 - Clear both fades to 0 before adding a crossfade.
 - `item.AddTransition({'type': 'Cross Fade +3 dB', 'category': 'audio', 'position': 'start', 'alignment': 'center', 'duration': 6})` on the incoming audio clip. Equal power (+3 dB) suits two different room tones; a 0 dB crossfade dips a little between them.
 - A crossfade plays sound from beyond both cuts. Keep half its length inside the quiet handle on each side, or it brings in part of another word.
-- Read the clip positions back afterwards. Used on Resolve 21.2.2: 7 crossfades placed, no clip moved. Not yet judged by ear.
+- Read the clip positions back afterwards: no clip should have moved. Then have the editor listen to each one.
 
 ### When a clean-looking join still jumps
 Matching loudness does not make a join safe. Two causes to look for, both flagged by `word_edges.py joins`:
@@ -142,7 +142,7 @@ Matching loudness does not make a join safe. Two causes to look for, both flagge
 - **The background changes (BACKGROUND CHANGES).** A hum, engine or insects behind one side only. Lay a short piece of that speaker's own background from the same clip on a second track, with a long fade in before the join and a short fade out after it. Check that the piece has no speech in it.
 - Removing a pause also removes the time the background took to build. Check the tone again after every pause you take out.
 
-Verified by waveform, tone levels, re-transcription and listening to both joins.
+Check it by waveform, tone levels, re-transcription and listening to both joins.
 
 `joins` still flags a join after these fixes: it reads one track, so it cannot see room tone laid on another and it cannot tell that a join inside a word is deliberate. Note those as handled in the report. Do not keep re-cutting them.
 

@@ -1,6 +1,6 @@
 # Find and place a coverage insert for an action
 
-Use when the editor marks an in and out and asks for another angle of an action ("a medium or close of the actor walking to the mark"). Tested on Resolve 21.1. Tags: [measured] seen on the real project, [inferred] not proven.
+Use when the editor marks an in and out and asks for another angle of an action ("a medium or close of the actor walking to the mark"). Written for Resolve 21.1. Tags: [measured] seen on the real project, [inferred] a conclusion, check it before you rely on it.
 
 ## Rules from the editor
 - Never cut to the same shot size as the shot underneath unless the editor asks for it (montage). If the marked shot is a wide, the insert must be a medium or a close. A different camera at the same size does not count. [measured: an FX6 medium-wide offered against a RED wide was rejected; say plainly "only a wide exists" when that is the case, never call it a medium]

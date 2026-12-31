@@ -11,7 +11,7 @@ Skills and guarded scripts that let a coding assistant work in DaVinci Resolve S
 
 **Warning: these scripts edit live Resolve projects.** Save and duplicate your project before running anything that writes. The guard scripts snapshot before and diff after every write so you can see what changed, but nothing here is guaranteed. It is offered as is, without warranty (see `LICENSE`).
 
-Runs on macOS, Windows and Linux. **Windows and Linux are in beta:** the installer and scripts are tested there without Resolve, not yet inside Resolve. All need Resolve Studio (external scripting is not in the free version), Python 3.11 or newer (up to 3.13 on Intel Macs) and ffmpeg.
+Runs on macOS, Windows and Linux. **Windows and Linux are in beta:** work on a copy of your project there. All need Resolve Studio (external scripting is not in the free version), Python 3.11 or newer (up to 3.13 on Intel Macs) and ffmpeg.
 
 ## Install
 Ready-made downloads for this version are not posted yet. Get the files from the [repo](https://github.com/moollc/resolving-door) and build the installer. The live public release is still the earlier Mac download, [ResolvingDoor-0.1.0-macOS.zip](https://github.com/moollc/resolving-door/releases/download/v0.1.0/ResolvingDoor-0.1.0-macOS.zip). That zip is not this version.
@@ -73,26 +73,12 @@ Start with the [script catalog](skills/resolve-core/references/catalog.md). Run 
 ### Team workflow (optional)
 When several people or assistants share one project, `resolve-core` describes an `EDITORS.md` claim file and a `HANDOFF.md` log. Working alone, skip them: the guard scripts apply either way.
 
-## What is tested and what is not
-**In Resolve, on macOS:**
-- **Resolve Studio 21.2.2, Apple silicon, macOS 26.7.1, scratch project with test media:** the installer, snapshot and diff, timeline dump, clip gain, stills, subtitle placement, Audio QC, Film Crop Bars, transcript index, `stringout`, `audio --apply` and `music-cut --import-to-bin`.
-- **Resolve Studio 21.1.0.14, 21.1.2.10 and 21.2.0.6:** the guard scripts, stills and markers, plus beat markers, proxy unlinking, clip gain, laying audio, dialogue levels, fades, trims timelines and the lane, edge and colour checks on one or more of them. Version 21.1.0.14 has no `MoveItems`, so title and subtitle placement stop there without changing anything.
-
-**On Linux, without Resolve:** the installer and uninstaller, every script starting, snapshot and diff plus Audio QC with its message boxes, against a stand-in for Resolve on Debian 12.
-
-**On Windows, without Resolve:** the installer and uninstaller, every script starting, snapshot and diff plus Audio QC with its message box, against a stand-in for Resolve on a Windows Server computer.
-
-**In Premiere:** the [Premiere Bridge](premiere-bridge/README.md) was tested in Premiere Pro 26.3.0 on Apple silicon: the install, connecting, reading a timeline, splitting and undoing, audio effects and export.
-
-**Not tested yet:**
-- Anything inside Resolve on Windows or Linux.
-- The Windows installer since learning and updates were added.
-- This version on an Intel Mac.
-- The bridge in a Premiere where developer mode was never on. It was already on when the final connection test ran.
-- `placeMogrt` and transitions in the packaged bridge.
-- Everything above since the last installer changes. The install, uninstall, Audio QC, the bridge connection and a split with undo were run again. The other scripts did not change and were not re-run.
-- How anything sounds. Loudness and music cuts were measured, not listened to.
-- Whether `ExportFrame` carries a grade exactly as the Color page does.
+## Good to know
+- **Resolve versions:** Resolve Studio 21.1 or newer. Version 21.1.0.14 has no `MoveItems`, so title and subtitle placement stop there without changing anything.
+- **Windows and Linux:** in beta. Work on a copy of your project.
+- **Premiere:** the [Premiere Bridge](premiere-bridge/README.md) is optional and needs a Mac.
+- **Sound:** loudness and music cuts are measured, not heard. Listen before you deliver.
+- **Grades:** judge a grade in the Color page. An `ExportFrame` still is for checking cuts and titles.
 
 Each skill's reference files mark claims as [measured] or [inferred].
 

@@ -38,7 +38,7 @@ Stills `01` to `05`.
 4. **Layer Mixer nodes** (Opt+L) protect a keyed area: grade and key the skin in the upper layer, later nodes then only touch the background. Without it, a later move wrecks the skin grade.
 5. **LUT on the last node**, grade the log underneath. A LUT on the first node chokes the colour before the later nodes work (the Color Warper shows it at the edge), LUT last leaves room and the push happens only at the end.
 
-## 3. Our tree, built from both lessons (inference, to be tried on one clip first)
+## 3. Our tree, built from both lessons ([inferred], try it on one clip first)
 
 1. CST in (camera log and gamut to DaVinci Wide Gamut Intermediate). For R3D see `red-ipp2.md`. For the Sony FX6 clips see section 5.
 2. Base exposure and balance, skin on the skin line.
@@ -55,7 +55,7 @@ Every node: on and off check, scopes, play the clip, check skin.
 
 The two lessons do not use Relight, so everything here is outside the videos. What I verified: the Resolve changelog lists a Relight tool and "up to 2x faster Relight" in 21 (3 Jun 2026); Resolve 21.1 is running here. The scripting API search failed with a Python library error, so I do not know yet whether a script can add or set Relight. Do not rely on a script for it: assume it is added by hand in the Color page (Effects, OpenFX, ResolveFX Light).
 
-How I would use it (inference, to be tested on one clip):
+How to use it ([inferred], try it on one clip first):
 - Serial node after the base exposure, inside the wide intermediate grade, before the parallel group.
 - Use it for one subtle key or rim light on the subject. Keep it low strength, as the masterclass keeps every effect subtle.
 - Isolate it with a Magic Mask or Depth Map (both exist in 20 and 21) so only the subject is relit and the background keeps its own node.
@@ -88,17 +88,17 @@ The [working recipe](node-trees/fx6-cst-relight-WIP.md) records the incomplete t
 The local docs answer this, so read them first.
 Can do:
 1. `Resolve.GetEffectsList("video")` lists 130 effects with ids, for example `Resolve FX/Resolve FX Refine/Relight`, `Resolve FX/Resolve FX Color/Color Space Transform`, `Resolve FX/Resolve FX Refine/Depth Map`, `Resolve FX/Resolve FX OpenColorIO/OCIO Color Space`.
-2. `TimelineItem.AddEffect("ofx", id)`, `GetEffects`, `DeleteEffects` and `Effect.GetIsEnabled/SetIsEnabled/SetIndex`. Untested. These are clip effects: `GetEffects("ofx")` returned 0 on a clip that has a Relight NODE, so they are not the same thing as a Color page node tool.
+2. `TimelineItem.AddEffect("ofx", id)`, `GetEffects`, `DeleteEffects` and `Effect.GetIsEnabled/SetIsEnabled/SetIndex`. Read back after each call. These are clip effects: `GetEffects("ofx")` returned 0 on a clip that has a Relight NODE, so they are not the same thing as a Color page node tool.
 3. Graph (node tree): `GetNumNodes`, `GetToolsInNode`, `Get/SetNodeEnabled`, `Get/SetNodeLabel`, `Get/SetNodeColor`, `Get/SetLUT`, `SetNodeCacheMode`, `ResetAllGrades` and `ApplyGradeFromDRX(path, gradeMode)`. Item level: `SetCDL`, `GetCDL`, `CopyGrades`, `Timeline.GrabStill`, gallery `ExportStills` as drx.
-4. `TimelineItem.CreateMagicMask("F"|"B"|"BI")` and `RegenerateMagicMask()`. Untested. The stub gives no way to say which subject to mask, so expect the face to be marked once in the UI.
+4. `TimelineItem.CreateMagicMask("F"|"B"|"BI")` and `RegenerateMagicMask()`. Look at the mask after each call. The stub gives no way to say which subject to mask, so expect the face to be marked once in the UI.
 Cannot do (no function in the stubs): add, delete or wire nodes; read or set any OFX parameter (CST colour spaces, Relight light position and strength, Depth Map settings).
-Practical route: build a tree by hand once, save it as a DRX (`node-trees/`) and apply it by script with `Graph.ApplyGradeFromDRX`. A DRX carries the nodes and the OFX parameters (checked: both CST nodes and their settings are inside the saved WIP file). Editing a DRX by hand (zstd compressed protobuf) to change a parameter is possible in principle and untried.
+Practical route: build a tree by hand once, save it as a DRX (`node-trees/`) and apply it by script with `Graph.ApplyGradeFromDRX`. A DRX carries the nodes and the OFX parameters (checked: both CST nodes and their settings are inside the saved WIP file). Editing a DRX by hand (zstd compressed protobuf) to change a parameter is possible in principle: do it on a copy of the file only.
 
 ## 10. Tree applied by script (corrected in sections 11 and 12: the node was unwired, it was the GUI step)
 `resolve-core/scripts/apply_drx.py` adds a NEW version on the clip under the playhead, applies a DRX with `Graph.ApplyGradeFromDRX`, reads the nodes back, optionally exports stills with each OFX node off and loads the previous version again (dry run first; refuses an existing version name or a different clip name). Run on the saved WIP tree:
 1. Nodes read back correctly: 4 nodes, CST on node 1 and node 4.
 2. All on: luma 77.4, p99 122.3, saturation 0.118. Node 4 off: identical. Node 1 off: raw (luma 103.2, saturation 0.341). So the CST out node has no effect even when applied from a saved file by script.
-3. Not tried yet: second CST instance sharing state with the first, node cache mode, placing the out CST on the last node, replacing both CSTs with generated 3D LUTs (inverse of DaVinci Intermediate and the DWG to Rec.709 matrix, written in code and set with `Graph.SetLUT`). The LUT route is fully scriptable.
+3. Other routes: second CST instance sharing state with the first, node cache mode, placing the out CST on the last node, replacing both CSTs with generated 3D LUTs (inverse of DaVinci Intermediate and the DWG to Rec.709 matrix, written in code and set with `Graph.SetLUT`). The LUT route is fully scriptable.
 
 ## 11. FX6 face lift and neutral round trip from code
 

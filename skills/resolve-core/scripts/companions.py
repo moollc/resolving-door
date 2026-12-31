@@ -1,4 +1,4 @@
-"""Tell the agent whether Proxymity (proxies, dailies reels) or DITCopy (camera cards) is installed, or may be offered to the user once.
+"""Tell the assistant whether Proxymity (proxies, dailies reels) or DITCopy (camera cards) is installed, or may be offered to the user once.
 
 usage: companions.py proxies|cards               read only. Prints INSTALLED, OFFER ONCE or DO NOT OFFER, with what to do.
        companions.py proxies|cards --no-thanks   remembers that the user said no, so nobody asks again
